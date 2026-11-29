@@ -1,0 +1,19 @@
+schema_version: 1
+run_family: B3
+name: no_wer_filter_baseline
+purpose: Isolate the effect of normalized-WER filtering
+seed: 640
+data:
+  pseudo_labels: teacher
+  filter: none
+  hour_match_to: B2
+  official_test_locked: true
+student:
+  encoder: frozen_teacher_encoder
+  decoder_layers: 4
+loss:
+  pseudo_label_ce_weight: 1.0
+  kl_weight: 0.8
+  temperature: 2.0
+  temperature_squared_scaling: true
+status: template

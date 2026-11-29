@@ -1,0 +1,21 @@
+schema_version: 1
+run_family: R2
+name: ce_kl_normalized_wer_filter
+isolates: kl_term
+seed: 640
+data:
+  pseudo_labels: teacher
+  filter: normalized_wer
+  retained_ids_from: R1
+  require_retained_id_hash_match: true
+  official_test_locked: true
+student:
+  encoder: frozen_teacher_encoder
+  decoder_layers: 4
+  layer_mapping: maximally_spaced
+loss:
+  pseudo_label_ce_weight: 1.0
+  kl_weight: 0.8
+  temperature: 2.0
+  temperature_squared_scaling: true
+status: template

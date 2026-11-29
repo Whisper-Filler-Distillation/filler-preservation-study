@@ -1,0 +1,19 @@
+schema_version: 1
+run_family: R1
+name: ce_normalized_wer_filter
+isolates: filter_plus_pseudo_label_ce
+seed: 640
+data:
+  pseudo_labels: teacher
+  filter: normalized_wer
+  normalized_wer_threshold: null
+  tune_threshold_on: validation
+  official_test_locked: true
+student:
+  encoder: frozen_teacher_encoder
+  decoder_layers: 4
+  layer_mapping: maximally_spaced
+loss:
+  pseudo_label_ce_weight: 1.0
+  kl_weight: 0.0
+status: template

@@ -1,0 +1,21 @@
+schema_version: 1
+run_family: R3
+name: dual_filter
+isolates: filler_aware_sample_selection
+seed: 640
+data:
+  pseudo_labels: teacher
+  filter: dual
+  content_criterion: normalized_wer
+  filler_criterion: null
+  tune_thresholds_on: validation
+  hour_match_if_population_differs: true
+  official_test_locked: true
+student:
+  encoder: frozen_teacher_encoder
+  decoder_layers: 4
+loss:
+  pseudo_label_ce_weight: 1.0
+  kl_weight: 0.8
+  temperature: 2.0
+status: template

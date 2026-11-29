@@ -1,0 +1,24 @@
+# Raw/licensed datasets and downloaded source media
+data/raw/
+
+# Generated preprocessing outputs and large experiment artifacts
+data/processed/
+artifacts/
+mlruns/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.DS_Store
+.idea/

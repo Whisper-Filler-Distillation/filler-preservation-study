@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whisper-filler-distill"
+version = "0.1.0"
+description = "Controlled study of filler fidelity in distilled Whisper students"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "PyYAML>=6.0.2,<7",
+]
+
+[project.optional-dependencies]
+tracking = [
+  "mlflow>=2.15,<4",
+]
+dev = [
+  "pytest>=8.3,<10",
+  "ruff>=0.9,<1",
+]
+data = [
+  "huggingface_hub>=2.4,<3",
+  "yt-dlp>=2025.1.15",
+]
+
+[project.scripts]
+research-exp = "whisper_filler_distill.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

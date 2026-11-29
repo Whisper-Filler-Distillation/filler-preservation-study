@@ -1,0 +1,22 @@
+schema_version: 1
+run_family: R4
+name: filler_event_weighting
+isolates: whole_word_filler_event_weight
+seed: 640
+data:
+  filter: dual
+  retained_ids_from: R3
+  official_test_locked: true
+student:
+  encoder: frozen_teacher_encoder
+  decoder_layers: 4
+loss:
+  pseudo_label_ce_weight: 1.0
+  kl_weight: 0.8
+  temperature: 2.0
+  filler_beta: null
+  filler_beta_candidates: [1, 2, 4]
+  normalize_weight_across_bpe_pieces: true
+report:
+  require_filler_insertion_rate: true
+status: template

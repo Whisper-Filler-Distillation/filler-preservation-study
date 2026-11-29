@@ -333,7 +333,7 @@ Precompute fingerprints for the demo set; run **one short clip live**. Demo qual
 Build the **project code in this AIE640 repo** (or a clearly named subfolder). Do not mix experiment code into `Lab-Notebooks/`. Suggested layout:
 
 ```text
-projects/whisper-filler-distill/
+./
   README.md                 # how to install, data, run, eval, demo
   pyproject.toml / requirements.lock
   configs/
@@ -520,7 +520,7 @@ Background only unless you have read them: Mihajlik et al. 2024; Horii et al. 20
 
 ## 16. First commands for a coding agent
 
-1. Create `projects/whisper-filler-distill/` with the layout in §8.  
+1. Use the repository root with the layout in §8.
 2. Add a lockfile and a README that documents VoxMM access, AMI, GPU, and pinned commits (leave hashes as `TODO` until chosen).  
 3. Implement the frozen filler lexicon and a scorer that emits content WER, verbatim WER, and filler P/R/F1.  
 4. Write a unit test: Whisper English normalizer deletes `uh/um/hmm/mm/mhm/mmm`, and the filler scorer does **not**.  

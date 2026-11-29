@@ -1,0 +1,16 @@
+schema_version: 1
+run_family: R5
+name: two_layer_capacity_stress_test
+isolates: decoder_depth
+seed: 640
+data:
+  recipe_from: validation_best_4_layer_run
+  official_test_locked: true
+student:
+  encoder: frozen_teacher_encoder
+  decoder_layers: 2
+  layer_mapping: first_and_last
+interpretation:
+  equal_competitor: false
+  role: capacity_stress_test
+status: template

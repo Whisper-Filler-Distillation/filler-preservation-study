@@ -1,0 +1,16 @@
+schema_version: 1
+run_family: B0
+name: lora_merged_teacher
+purpose: Teacher baseline after LoRA merge
+seed: 640
+data:
+  primary: voxmm
+  tuning_split: validation
+  official_test_locked: true
+model:
+  source: openai/whisper-small.en
+  revision: null
+  lora_merged: true
+gate:
+  validation_filler_recall_min: 0.50
+status: template

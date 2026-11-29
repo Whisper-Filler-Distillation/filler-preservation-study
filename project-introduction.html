@@ -574,6 +574,7 @@
       <a href="#fairness">Keeping it fair</a>
       <a href="#demo">Final demo</a>
       <a href="#timeline">Six-week timeline</a>
+      <a href="#ami-baseline">AMI baseline</a>
       <a href="#first-step">First step</a>
       <a href="#glossary">Glossary</a>
     </nav>
@@ -866,6 +867,39 @@
           <div class="week"><b>Week 4 — Proposed mitigations</b><p>Train the dual-filter R3 and filler-weighted R4. Match retained training hours if necessary.</p></div>
           <div class="week"><b>Week 5 — Stress test and human study</b><p>Train 2-layer R5, evaluate on AMI, and complete blind human ratings.</p></div>
           <div class="week"><b>Week 6 — Evidence and delivery</b><p>Run bootstrap statistics, prepare analysis tables, finish the demo, report, and presentation.</p></div>
+        </div>
+      </section>
+
+      <section id="ami-baseline">
+        <p class="eyebrow">Immediate research milestone</p>
+        <h2>Run one report-ready AMI baseline from start to finish</h2>
+        <p class="lead">Before the larger distillation study, we will use the downloaded AMI IHM test data to prove that our metrics, experiment tracking, analysis, and evidence pipeline work together.</p>
+
+        <div class="simple-answer">
+          <strong>Why it matters:</strong> this gives the draft paper an early traceable baseline and catches scoring or reproducibility problems before expensive model training begins. It validates the pipeline; it does not yet prove that compression causes filler loss.
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <span class="step-number">1</span>
+            <h3>Define metrics first</h3>
+            <p>Freeze content WER, verbatim WER, filler precision/recall/F1, and filler insertion, deletion, and substitution rates in the tracking schema.</p>
+          </div>
+          <div class="card">
+            <span class="step-number">2</span>
+            <h3>Run and analyze</h3>
+            <p>Use <strong>track-experiment</strong> and <strong>analyze-experiments</strong> to create an immutable run and interpret its limitations.</p>
+          </div>
+          <div class="card">
+            <span class="step-number">3</span>
+            <h3>Update and audit</h3>
+            <p>Use <strong>update-research-progress</strong> and <strong>audit-reproducibility</strong> to connect the result to the paper and verify its evidence.</p>
+          </div>
+          <div class="card">
+            <span class="step-number">4</span>
+            <h3>Produce evidence</h3>
+            <p>Finish with one successful run record and one report-ready evidence file. The separately downloaded larger dataset remains a future-work stretch goal.</p>
+          </div>
         </div>
       </section>
 
