@@ -277,6 +277,82 @@
 
     .tracker-link:hover, .tracker-link:focus-visible { background: #066d65; }
 
+    .data-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin: 1.8rem 0;
+    }
+
+    .stat {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--teal);
+      font-size: 1.45rem;
+      line-height: 1.2;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    .example {
+      margin: 0.8rem 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .example summary {
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .example summary:hover, .example summary:focus-visible {
+      background: var(--teal-soft);
+    }
+
+    .example-body {
+      padding: 0 1.1rem 1.1rem;
+    }
+
+    .example-body p { margin-bottom: 0.6rem; }
+
+    .example-meta {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    mark.filler {
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 850;
+    }
+
+    mark.disfluency {
+      background: var(--red-soft);
+      color: var(--red);
+      font-weight: 850;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
     .note, .warning {
       margin: 1.7rem 0;
       padding: 1.2rem 1.35rem;
@@ -581,6 +657,7 @@
       body { font-size: 16px; }
       .cards { grid-template-columns: 1fr; }
       .status-grid { grid-template-columns: 1fr; }
+      .data-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .speech-row { grid-template-columns: 1fr; gap: 0.1rem; }
       .plain-table { font-size: 0.82rem; }
       .plain-table th, .plain-table td { padding: 0.55rem; }
@@ -624,6 +701,7 @@
     <nav class="toc" aria-label="On this page">
       <strong>On this page</strong>
       <a href="#next-step">Next step</a>
+      <a href="#dataset">The dataset</a>
       <a href="#short-version">The short version</a>
       <a href="#problem">The problem</a>
       <a href="#distillation">Distillation</a>
@@ -661,6 +739,73 @@
 
         <p>The detailed tracker records dependencies and acceptance evidence. It is the source of truth when this summary and the implementation diverge.</p>
         <a class="tracker-link" href="https://github.com/Whisper-Filler-Distillation/filler-preservation-study/blob/main/TODO.md">Open the detailed TODO tracker →</a>
+      </section>
+
+      <section id="dataset">
+        <p class="eyebrow">Data now available</p>
+        <h2>What is inside VoxMM?</h2>
+        <p class="lead">The newly added VoxMM v1.0.0 archive contains conversational English from many real-world settings, with aligned WAV audio, utterance-level transcripts, speaker metadata, face tracks, and explicit markup for interjections and disfluencies.</p>
+
+        <div class="data-stats">
+          <div class="stat"><strong>289</strong><span>16 kHz mono WAV files</span></div>
+          <div class="stat"><strong>109.3 h</strong><span>total source audio</span></div>
+          <div class="stat"><strong>247 + 42</strong><span>development videos + locked Test videos</span></div>
+          <div class="stat"><strong>101,985</strong><span>development utterance segments</span></div>
+          <div class="stat"><strong>80.4 h</strong><span>metadata-reported development utterance time</span></div>
+          <div class="stat"><strong>12</strong><span>conversation domains</span></div>
+          <div class="stat"><strong>17,445</strong><span>segments with interjection markup</span></div>
+          <div class="stat"><strong>21,940</strong><span>annotated interjection spans</span></div>
+          <div class="stat"><strong>3,295</strong><span>segments with disfluency markup</span></div>
+        </div>
+
+        <div class="note">
+          <strong>Test remains locked:</strong> these transcript counts and examples were calculated only from the development side listed in the archive’s <code>train.txt</code>. We counted the 42 official Test IDs but did not inspect their transcripts or results.
+        </div>
+
+        <h3>How the files are organized</h3>
+        <ul>
+          <li><strong>Audio:</strong> 289 WAV files, all 16 kHz, mono, and 16-bit.</li>
+          <li><strong>Metadata:</strong> one JSON file per video with timed transcript segments, speaker IDs, domain, noise, overlap, and on-screen information.</li>
+          <li><strong>Annotations:</strong> braces such as <code>{uhh}</code> mark interjections; angle brackets such as <code>&lt;prov&gt;</code> mark disfluent material; numeric pairs preserve written and spoken forms.</li>
+          <li><strong>Coverage:</strong> documentary, news, commercial, sports, entertainment, interview, lecture, remote, politics, presentation, conversation, and movie speech.</li>
+        </ul>
+
+        <h3>Click to inspect representative development examples</h3>
+        <p class="legend"><span><mark class="filler">{filler}</mark> interjection</span><span><mark class="disfluency">&lt;text&gt;</mark> disfluent material</span><span>Unmarked text is ordinary lexical speech.</span></p>
+
+        <details class="example">
+          <summary>Example 1 — “hmm” inside a fluent sentence</summary>
+          <div class="example-body">
+            <p>alerting like if there's really an emergency <mark class="filler">{hmm}</mark> someone should deal with that emergency</p>
+            <p class="example-meta">Presentation · 4.53 seconds · one annotated filler</p>
+          </div>
+        </details>
+
+        <details class="example">
+          <summary>Example 2 — several fillers and a repeated phrase</summary>
+          <div class="example-body">
+            <p>that science and <mark class="filler">{uhh}</mark> and kind of rational thought in general got <mark class="filler">{uhh}</mark> got treated <mark class="filler">{umm}</mark></p>
+            <p class="example-meta">Interview · 7.44 seconds · three annotated fillers</p>
+          </div>
+        </details>
+
+        <details class="example">
+          <summary>Example 3 — filler plus disfluency markup</summary>
+          <div class="example-body">
+            <p><mark class="filler">{uhh}</mark> intelligence agencies of germany and france all these countries have <mark class="disfluency">&lt;prov&gt;</mark> provided</p>
+            <p class="example-meta">Conversation · 5.05 seconds · filler and corrected/partial material</p>
+          </div>
+        </details>
+
+        <details class="example">
+          <summary>Example 4 — no annotated filler</summary>
+          <div class="example-body">
+            <p>setting records as it does it we don't need somebody to come in and say let's shut it down</p>
+            <p class="example-meta">Politics · 4.82 seconds · clean comparison example</p>
+          </div>
+        </details>
+
+        <p class="warning"><strong>What the counts mean:</strong> the archive uses spellings such as <code>uhh</code> and <code>umm</code>. Our frozen scorer will map approved spelling variants to the core filler types without treating every interjection, such as “wow,” as a hesitation filler.</p>
       </section>
 
       <section id="short-version">
