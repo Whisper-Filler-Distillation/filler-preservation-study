@@ -304,33 +304,149 @@
       line-height: 1.35;
     }
 
-    .example {
-      margin: 0.8rem 0;
+    .data-browser {
+      margin: 1.5rem 0;
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: var(--radius);
       background: var(--surface);
       overflow: hidden;
+      box-shadow: var(--shadow);
     }
 
-    .example summary {
-      padding: 1rem 1.1rem;
-      cursor: pointer;
+    .browser-controls {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      padding: 1.2rem;
+      border-bottom: 1px solid var(--line);
+      background: #edf5f2;
+    }
+
+    .filter-control label {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: #35544f;
+      font-size: 0.75rem;
+      font-weight: 850;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .filter-control select {
+      width: 100%;
+      padding: 0.65rem 2rem 0.65rem 0.7rem;
+      border: 1px solid #b9d8d1;
+      border-radius: 9px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.88rem;
+    }
+
+    .browser-status {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.7rem;
+      align-items: center;
+      padding: 0.85rem 1.2rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .browser-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .browser-button {
+      padding: 0.55rem 0.75rem;
+      border: 1px solid #9fc9c1;
+      border-radius: 9px;
+      background: white;
+      color: #145e57;
+      font: inherit;
+      font-size: 0.8rem;
       font-weight: 800;
+      cursor: pointer;
     }
 
-    .example summary:hover, .example summary:focus-visible {
+    .browser-button:hover, .browser-button:focus-visible {
       background: var(--teal-soft);
     }
 
-    .example-body {
-      padding: 0 1.1rem 1.1rem;
+    .browser-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
     }
 
-    .example-body p { margin-bottom: 0.6rem; }
+    .sample-card {
+      padding: clamp(1.2rem, 4vw, 2rem);
+    }
 
-    .example-meta {
+    .sample-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .sample-badge {
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #284f78;
+      font-size: 0.72rem;
+      font-weight: 850;
+    }
+
+    .sample-badge.filler-badge {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .sample-transcript {
+      margin: 0 0 1.5rem;
+      color: #24383f;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      line-height: 1.65;
+    }
+
+    .sample-metadata {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin: 0;
+    }
+
+    .sample-metadata div {
+      padding: 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fafbf8;
+    }
+
+    .sample-metadata dt {
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.67rem;
+      font-weight: 850;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .sample-metadata dd {
+      margin: 0.15rem 0 0;
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+
+    .empty-sample {
+      padding: 2rem;
+      color: var(--muted);
+      text-align: center;
     }
 
     mark.filler {
@@ -658,6 +774,7 @@
       .cards { grid-template-columns: 1fr; }
       .status-grid { grid-template-columns: 1fr; }
       .data-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .browser-controls, .sample-metadata { grid-template-columns: 1fr; }
       .speech-row { grid-template-columns: 1fr; gap: 0.1rem; }
       .plain-table { font-size: 0.82rem; }
       .plain-table th, .plain-table td { padding: 0.55rem; }
@@ -770,40 +887,58 @@
           <li><strong>Coverage:</strong> documentary, news, commercial, sports, entertainment, interview, lecture, remote, politics, presentation, conversation, and movie speech.</li>
         </ul>
 
-        <h3>Click to inspect representative development examples</h3>
+        <h3>Explore real development utterances</h3>
+        <p>Use the controls to compare fillers and clean speech across domains and speakers. The browser contains a balanced, embedded sample; it never reads from the locked Test split.</p>
         <p class="legend"><span><mark class="filler">{filler}</mark> interjection</span><span><mark class="disfluency">&lt;text&gt;</mark> disfluent material</span><span>Unmarked text is ordinary lexical speech.</span></p>
 
-        <details class="example">
-          <summary>Example 1 — “hmm” inside a fluent sentence</summary>
-          <div class="example-body">
-            <p>alerting like if there's really an emergency <mark class="filler">{hmm}</mark> someone should deal with that emergency</p>
-            <p class="example-meta">Presentation · 4.53 seconds · one annotated filler</p>
+        <div class="data-browser" id="data-browser">
+          <div class="browser-controls" aria-label="VoxMM sample filters">
+            <div class="filter-control">
+              <label for="sample-domain">Domain</label>
+              <select id="sample-domain"><option value="">All domains</option></select>
+            </div>
+            <div class="filter-control">
+              <label for="sample-speaker">Speaker</label>
+              <select id="sample-speaker"><option value="">All sampled speakers</option></select>
+            </div>
+            <div class="filter-control">
+              <label for="sample-label">Interjection label</label>
+              <select id="sample-label"><option value="">All labels</option></select>
+            </div>
+            <div class="filter-control">
+              <label for="sample-filler-state">Utterance type</label>
+              <select id="sample-filler-state">
+                <option value="">Fillers and clean speech</option>
+                <option value="filler">Contains an interjection</option>
+                <option value="clean">No annotated interjection</option>
+              </select>
+            </div>
           </div>
-        </details>
 
-        <details class="example">
-          <summary>Example 2 — several fillers and a repeated phrase</summary>
-          <div class="example-body">
-            <p>that science and <mark class="filler">{uhh}</mark> and kind of rational thought in general got <mark class="filler">{uhh}</mark> got treated <mark class="filler">{umm}</mark></p>
-            <p class="example-meta">Interview · 7.44 seconds · three annotated fillers</p>
+          <div class="browser-status">
+            <span id="sample-count" aria-live="polite">Loading development samples…</span>
+            <div class="browser-actions">
+              <button class="browser-button" id="sample-previous" type="button">← Previous</button>
+              <button class="browser-button" id="sample-random" type="button">Random</button>
+              <button class="browser-button" id="sample-next" type="button">Next →</button>
+              <button class="browser-button" id="sample-reset" type="button">Reset filters</button>
+            </div>
           </div>
-        </details>
 
-        <details class="example">
-          <summary>Example 3 — filler plus disfluency markup</summary>
-          <div class="example-body">
-            <p><mark class="filler">{uhh}</mark> intelligence agencies of germany and france all these countries have <mark class="disfluency">&lt;prov&gt;</mark> provided</p>
-            <p class="example-meta">Conversation · 5.05 seconds · filler and corrected/partial material</p>
+          <div class="sample-card" id="sample-card" aria-live="polite">
+            <div class="sample-badges" id="sample-badges"></div>
+            <p class="sample-transcript" id="sample-transcript"></p>
+            <dl class="sample-metadata">
+              <div><dt>Speaker</dt><dd id="sample-speaker-value"></dd></div>
+              <div><dt>Speaker profile</dt><dd id="sample-profile"></dd></div>
+              <div><dt>Duration</dt><dd id="sample-duration"></dd></div>
+              <div><dt>On screen</dt><dd id="sample-onscreen"></dd></div>
+              <div><dt>Face tracks</dt><dd id="sample-face-tracks"></dd></div>
+              <div><dt>Overlap</dt><dd id="sample-overlap"></dd></div>
+            </dl>
           </div>
-        </details>
-
-        <details class="example">
-          <summary>Example 4 — no annotated filler</summary>
-          <div class="example-body">
-            <p>setting records as it does it we don't need somebody to come in and say let's shut it down</p>
-            <p class="example-meta">Politics · 4.82 seconds · clean comparison example</p>
-          </div>
-        </details>
+          <p class="empty-sample" id="sample-empty" hidden>No embedded examples match these filters. Change or reset a filter.</p>
+        </div>
 
         <p class="warning"><strong>What the counts mean:</strong> the archive uses spellings such as <code>uhh</code> and <code>umm</code>. Our frozen scorer will map approved spelling variants to the core filler types without treating every interjection, such as “wow,” as a hesitation filler.</p>
       </section>
@@ -1182,6 +1317,7 @@
     Prepared from the submitted AIE640 project proposal and FINAL_PROJECT_GUIDELINE.md.
   </footer>
 
+  <script type="application/json" id="voxmm-samples">[{"domain":"Commercial","speaker":"id10611","speakerGender":"Female","speakerType":"Politician","text":"is that there are {umm} multiplicities of {uhh} faiths that we bring","labels":["uhh","umm"],"hasFiller":true,"hasDisfluency":false,"duration":4.63,"onScreen":true,"overlapSeconds":0,"faceTracks":[2]},{"domain":"Commercial","speaker":"id11352","speakerGender":"Male","speakerType":"Expert","text":"that's why sometimes we have to make {ahh} very {umm}","labels":["ahh","umm"],"hasFiller":true,"hasDisfluency":false,"duration":3.07,"onScreen":true,"overlapSeconds":0,"faceTracks":[25]},{"domain":"Commercial","speaker":"id12214","speakerGender":"Male","speakerType":"Announcer","text":"{oh} {yeah} let's see if we got it on the replay","labels":["oh","yeah"],"hasFiller":true,"hasDisfluency":false,"duration":2.43,"onScreen":false,"overlapSeconds":0.2,"faceTracks":[]},{"domain":"Commercial","speaker":"id12176","speakerGender":"Male","speakerType":"Narrator","text":"giving us more time to focus on the things that really matter","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.34,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Commercial","speaker":"id12176","speakerGender":"Male","speakerType":"Narrator","text":"and the world's experts will be there literally at your fingertips","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.62,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Conversation","speaker":"id10442","speakerGender":"Male","speakerType":"Expert","text":"{uhh} and {umm} so many {umm} you know {boom} and bust kind of ideas {uhh}","labels":["boom","uhh","umm"],"hasFiller":true,"hasDisfluency":false,"duration":6.67,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Conversation","speaker":"id11798","speakerGender":"N/A","speakerType":"N/A","text":"{oh} {yeah} you know what the you're fuck talking about","labels":["oh","yeah"],"hasFiller":true,"hasDisfluency":false,"duration":2.52,"onScreen":false,"overlapSeconds":1.77,"faceTracks":[]},{"domain":"Conversation","speaker":"id11799","speakerGender":"N/A","speakerType":"N/A","text":"{mhm} jamaican dude gon' run out the back bad dream bad dream","labels":["mhm"],"hasFiller":true,"hasDisfluency":false,"duration":3.48,"onScreen":false,"overlapSeconds":0.29,"faceTracks":[]},{"domain":"Conversation","speaker":"id11879","speakerGender":"Female","speakerType":"Expert","text":"no you you {eh} {ahh} i understand you were grieving","labels":["ahh","eh"],"hasFiller":true,"hasDisfluency":false,"duration":3.13,"onScreen":true,"overlapSeconds":0.73,"faceTracks":[122]},{"domain":"Conversation","speaker":"id11879","speakerGender":"Female","speakerType":"Expert","text":"it's just do we have to say anything it's them","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.46,"onScreen":false,"overlapSeconds":3.3,"faceTracks":[]},{"domain":"Conversation","speaker":"id11884","speakerGender":"Female","speakerType":"Public","text":"totally irresponsible i was sick the next day and i felt terrible","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":5.28,"onScreen":false,"overlapSeconds":1.1,"faceTracks":[]},{"domain":"Documentary","speaker":"id11110","speakerGender":"Male","speakerType":"Narrator","text":"{whoa} {oh} {whoa} {wow} that's that's pretty cool right there","labels":["oh","whoa","wow"],"hasFiller":true,"hasDisfluency":false,"duration":3.6,"onScreen":false,"overlapSeconds":1.24,"faceTracks":[]},{"domain":"Documentary","speaker":"id11207","speakerGender":"Male","speakerType":"Expert","text":"{uhh} {hmm} {er} telegrams","labels":["er","hmm","uhh"],"hasFiller":true,"hasDisfluency":false,"duration":2.3,"onScreen":true,"overlapSeconds":0,"faceTracks":[41]},{"domain":"Documentary","speaker":"id11225","speakerGender":"Male","speakerType":"Expert","text":"well i guess i can start accepting bitcoin {eh} anyone want to sell some to me {yeah} sure i'll do that right now {bam}","labels":["bam","eh","yeah"],"hasFiller":true,"hasDisfluency":false,"duration":4.86,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Documentary","speaker":"id11255","speakerGender":"Male","speakerType":"Expert","text":"she's a {mm} really wonderful person a perfect match for him","labels":["mm"],"hasFiller":true,"hasDisfluency":false,"duration":2.95,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Documentary","speaker":"id11370","speakerGender":"N/A","speakerType":"Expert","text":"setting up the fob setting up the tents getting the power going","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.54,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Documentary","speaker":"id11377","speakerGender":"Female","speakerType":"Expert","text":"you're performing with limited supplies limited resources and limited communication to","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":4.17,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Entertainment","speaker":"id11217","speakerGender":"Male","speakerType":"Expert","text":"and {umm} {yeah} it blows everything up i can see myself clearly","labels":["umm","yeah"],"hasFiller":true,"hasDisfluency":false,"duration":3.83,"onScreen":true,"overlapSeconds":0,"faceTracks":[23]},{"domain":"Entertainment","speaker":"id11607","speakerGender":"Male","speakerType":"Athlete","text":"but then she doesn't even {er} challenged charlotte {eh} the becky comes out","labels":["eh","er"],"hasFiller":true,"hasDisfluency":false,"duration":4.37,"onScreen":true,"overlapSeconds":0,"faceTracks":[0]},{"domain":"Entertainment","speaker":"id11876","speakerGender":"Male","speakerType":"Actor","text":"{oh} no no no no no no no {oh} {yay} {oh} {yay}","labels":["oh","yay"],"hasFiller":true,"hasDisfluency":false,"duration":2.5,"onScreen":true,"overlapSeconds":0,"faceTracks":[377]},{"domain":"Entertainment","speaker":"id11394","speakerGender":"Male","speakerType":"Expert","text":"as a side note the infrared sensor and receiver window is removable","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.57,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Entertainment","speaker":"id11394","speakerGender":"Male","speakerType":"Expert","text":"all you'll need is a phillips-head screwdriver and a tri-wing screwdriver","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.65,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Interview","speaker":"id11219","speakerGender":"Male","speakerType":"Expert","text":"that was {whoa} {whoa} {whoa} {whoa} {whoa} {wow} that's funny {ahh} that lots of luck on that why do we need a (4th/fourth) television network","labels":["ahh","whoa","wow"],"hasFiller":true,"hasDisfluency":false,"duration":7.54,"onScreen":true,"overlapSeconds":0,"faceTracks":[5,7]},{"domain":"Interview","speaker":"id11425","speakerGender":"Male","speakerType":"Expert","text":"and we lost in the {ahem} quarterfinals of the big (10/ten) tournament","labels":["ahem"],"hasFiller":true,"hasDisfluency":false,"duration":3.12,"onScreen":true,"overlapSeconds":0,"faceTracks":[246]},{"domain":"Interview","speaker":"id11482","speakerGender":"Male","speakerType":"Athlete","text":"{yeah} no {uhh} definitely {umm} especially with liverpool \u003cplan> playing city tomorrow","labels":["uhh","umm","yeah"],"hasFiller":true,"hasDisfluency":true,"duration":4.65,"onScreen":true,"overlapSeconds":0,"faceTracks":[4]},{"domain":"Interview","speaker":"id10943","speakerGender":"Male","speakerType":"Expert","text":"i mean there there're players who are very expressive like nakamura","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":2.67,"onScreen":true,"overlapSeconds":0,"faceTracks":[71]},{"domain":"Interview","speaker":"id10943","speakerGender":"Male","speakerType":"Expert","text":"just like once he realized that the shock in his face was","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":2.44,"onScreen":true,"overlapSeconds":0,"faceTracks":[76]},{"domain":"Lecture","speaker":"id12006","speakerGender":"Male","speakerType":"Expert","text":"smile small islands that are scattered everywhere {hmm} {er} (2/two) and just the last (2/two) {uhh} use cases that i think are particularly interesting is the interaction of","labels":["er","hmm","uhh"],"hasFiller":true,"hasDisfluency":false,"duration":10.18,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Lecture","speaker":"id12050","speakerGender":"Male","speakerType":"Public","text":"{yeah} just actually {umm} chrissy's question actually about {uhh} data","labels":["uhh","umm","yeah"],"hasFiller":true,"hasDisfluency":false,"duration":3.99,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Lecture","speaker":"id12058","speakerGender":"Male","speakerType":"Expert","text":"{mhm} {oh} i deserve this help too","labels":["mhm","oh"],"hasFiller":true,"hasDisfluency":false,"duration":2.2,"onScreen":false,"overlapSeconds":1.08,"faceTracks":[]},{"domain":"Lecture","speaker":"id12042","speakerGender":"Male","speakerType":"Expert","text":"is it about your contribution to your school your institution's improvement","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":4.92,"onScreen":true,"overlapSeconds":0,"faceTracks":[4]},{"domain":"Lecture","speaker":"id12042","speakerGender":"Male","speakerType":"Expert","text":"exactly what is required in terms of the components of your research","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":4.49,"onScreen":true,"overlapSeconds":0,"faceTracks":[75]},{"domain":"Movie","speaker":"id11743","speakerGender":"Male","speakerType":"Actor","text":"{oh} i {uhh} i know i say it was {umm}","labels":["oh","uhh","umm"],"hasFiller":true,"hasDisfluency":false,"duration":1.7,"onScreen":true,"overlapSeconds":0,"faceTracks":[1532]},{"domain":"Movie","speaker":"id11744","speakerGender":"Male","speakerType":"Actor","text":"{mm} \u003cye> yes i know but she's very young you know","labels":["mm"],"hasFiller":true,"hasDisfluency":true,"duration":3.0,"onScreen":false,"overlapSeconds":0.05,"faceTracks":[]},{"domain":"Movie","speaker":"id11778","speakerGender":"Male","speakerType":"Actor","text":"right {ahem} {ahh} good afternoon ladies and gentlemen {umm} and welcome to the demonstration [at adult education] magnificent {ahh} machinery along with some samples {yeah}","labels":["ahem","ahh","umm","yeah"],"hasFiller":true,"hasDisfluency":false,"duration":11.71,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Movie","speaker":"id11751","speakerGender":"Male","speakerType":"Actor","text":"do you think we'll be close enough here to [browse] sided","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":2.09,"onScreen":true,"overlapSeconds":0,"faceTracks":[367]},{"domain":"Movie","speaker":"id11753","speakerGender":"Male","speakerType":"Actor","text":"or we can get around behind them try to get some cover","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":2.45,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"News","speaker":"id10069","speakerGender":"Male","speakerType":"Athlete","text":"honestly just kinda slipped off shoulder in terms of just like i was a little bit like {whoa} what what just happened {oh} okay {umm} but","labels":["oh","umm","whoa"],"hasFiller":true,"hasDisfluency":false,"duration":7.16,"onScreen":true,"overlapSeconds":0,"faceTracks":[335]},{"domain":"News","speaker":"id10140","speakerGender":"Female","speakerType":"Reporter","text":"well if an appeals court {ahh} ruled that it was okay for","labels":["ahh"],"hasFiller":true,"hasDisfluency":false,"duration":3.07,"onScreen":true,"overlapSeconds":0,"faceTracks":[22]},{"domain":"News","speaker":"id10523","speakerGender":"Male","speakerType":"Expert","text":"{oh} my goodness yes {yeah} it was we were glum in our room {uhh}","labels":["oh","uhh","yeah"],"hasFiller":true,"hasDisfluency":false,"duration":3.98,"onScreen":false,"overlapSeconds":1.28,"faceTracks":[]},{"domain":"News","speaker":"id10042","speakerGender":"Female","speakerType":"Reporter","text":"metro vancouver is often thought of as canada's most asian city","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.81,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"News","speaker":"id10042","speakerGender":"Female","speakerType":"Reporter","text":"the pandemic brought it back to the surface but the concern is","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.26,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Politics","speaker":"id10001","speakerGender":"Male","speakerType":"Politician","text":"{oh} you don't {oh} {whoa} that's a big statement","labels":["oh","whoa"],"hasFiller":true,"hasDisfluency":false,"duration":2.91,"onScreen":false,"overlapSeconds":1.16,"faceTracks":[]},{"domain":"Politics","speaker":"id10470","speakerGender":"Male","speakerType":"Politician","text":"{umm} {hahaha} {hahaha} {haha}","labels":["haha","hahaha","umm"],"hasFiller":true,"hasDisfluency":false,"duration":3.11,"onScreen":true,"overlapSeconds":0,"faceTracks":[107]},{"domain":"Politics","speaker":"id10513","speakerGender":"Male","speakerType":"Politician","text":"{erm} {uhh} {argh} what about this question of reopenings and the fact","labels":["argh","erm","uhh"],"hasFiller":true,"hasDisfluency":false,"duration":3.29,"onScreen":false,"overlapSeconds":0.72,"faceTracks":[]},{"domain":"Politics","speaker":"id10001","speakerGender":"Male","speakerType":"Politician","text":"that's recognized and and where at some point during this process","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.81,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Politics","speaker":"id10367","speakerGender":"Male","speakerType":"Politician","text":"so that the quality and access to treatment provided can be monitored","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.65,"onScreen":true,"overlapSeconds":0,"faceTracks":[63]},{"domain":"Presentation","speaker":"id12019","speakerGender":"Male","speakerType":"Expert","text":"{uhh} but {yeah} so sam asked me to talk about {umm}","labels":["uhh","umm","yeah"],"hasFiller":true,"hasDisfluency":false,"duration":3.33,"onScreen":true,"overlapSeconds":0,"faceTracks":[20]},{"domain":"Presentation","speaker":"id12111","speakerGender":"Male","speakerType":"Expert","text":"{ahh} {aha} and therefore what excuse me","labels":["aha","ahh"],"hasFiller":true,"hasDisfluency":false,"duration":1.9,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Presentation","speaker":"id12113","speakerGender":"Male","speakerType":"Expert","text":"{erm} {er} {er} and and the other very very interesting topics you choose for your research","labels":["er","erm"],"hasFiller":true,"hasDisfluency":false,"duration":4.86,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Presentation","speaker":"id12111","speakerGender":"Male","speakerType":"Expert","text":"among the people with whom and about whom they conduct their research","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.57,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Presentation","speaker":"id12111","speakerGender":"Male","speakerType":"Expert","text":"this division of labor is as metaphoric as the cave is allegoric","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.83,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Remote","speaker":"id10320","speakerGender":"Male","speakerType":"Public","text":"{huh} {uhh} {ahh} eduardo is here by the way {yeah} eduardo","labels":["ahh","huh","uhh","yeah"],"hasFiller":true,"hasDisfluency":false,"duration":3.0,"onScreen":true,"overlapSeconds":0,"faceTracks":[19,22]},{"domain":"Remote","speaker":"id10353","speakerGender":"Female","speakerType":"Expert","text":"{uhh} that kind of relationship {erm} {eh} that kind of abusive situation","labels":["eh","erm","uhh"],"hasFiller":true,"hasDisfluency":false,"duration":4.26,"onScreen":true,"overlapSeconds":0,"faceTracks":[13]},{"domain":"Remote","speaker":"id10407","speakerGender":"Male","speakerType":"Expert","text":"{ahem} good evening jhonny it's {umm} (10/ten) (40/forty) at night","labels":["ahem","umm"],"hasFiller":true,"hasDisfluency":false,"duration":4.01,"onScreen":false,"overlapSeconds":0.01,"faceTracks":[]},{"domain":"Remote","speaker":"id10349","speakerGender":"Male","speakerType":"Expert","text":"a more expansive view of digital assets you know that goes beyond","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.93,"onScreen":true,"overlapSeconds":0,"faceTracks":[52]},{"domain":"Remote","speaker":"id10350","speakerGender":"Male","speakerType":"Expert","text":"transformation and innovation and i think it was illustrated by my colleagues","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":4.13,"onScreen":true,"overlapSeconds":0,"faceTracks":[58]},{"domain":"Sports","speaker":"id11447","speakerGender":"Male","speakerType":"Expert","text":"hell score {ahh} we knew that too so tell you what {uhh} you had a happy new year so far","labels":["ahh","uhh"],"hasFiller":true,"hasDisfluency":false,"duration":5.07,"onScreen":true,"overlapSeconds":0,"faceTracks":[293]},{"domain":"Sports","speaker":"id11473","speakerGender":"Male","speakerType":"Announcer","text":"{oops} that could've just stuck in his run {yeah}","labels":["oops","yeah"],"hasFiller":true,"hasDisfluency":false,"duration":2.85,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Sports","speaker":"id11514","speakerGender":"Male","speakerType":"Expert","text":"{oh} {whoa} {whoa} {whoa} {whoa} {whoa} {whoa} {whoa} {whoa}\u003crela>","labels":["oh","whoa"],"hasFiller":true,"hasDisfluency":true,"duration":2.73,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Sports","speaker":"id11458","speakerGender":"Male","speakerType":"Announcer","text":"in quite an extra time it's a good cross so saborio","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.19,"onScreen":false,"overlapSeconds":0,"faceTracks":[]},{"domain":"Sports","speaker":"id11458","speakerGender":"Male","speakerType":"Announcer","text":"pretty much went down the middle jimmy nielsen away to his left","labels":[],"hasFiller":false,"hasDisfluency":false,"duration":3.79,"onScreen":false,"overlapSeconds":0,"faceTracks":[]}]</script>
   <script>
     const progress = document.getElementById("progress");
     function updateProgress() {
@@ -1191,6 +1327,138 @@
     }
     addEventListener("scroll", updateProgress, { passive: true });
     updateProgress();
+
+    const samples = JSON.parse(document.getElementById("voxmm-samples").textContent);
+    const filters = {
+      domain: document.getElementById("sample-domain"),
+      speaker: document.getElementById("sample-speaker"),
+      label: document.getElementById("sample-label"),
+      filler: document.getElementById("sample-filler-state")
+    };
+    const sampleCard = document.getElementById("sample-card");
+    const emptySample = document.getElementById("sample-empty");
+    const previousButton = document.getElementById("sample-previous");
+    const nextButton = document.getElementById("sample-next");
+    const randomButton = document.getElementById("sample-random");
+    let filteredSamples = samples.slice();
+    let sampleIndex = 0;
+
+    function addOptions(select, values, counts, formatter) {
+      values.forEach((value) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = `${formatter(value)} (${counts.get(value)})`;
+        select.appendChild(option);
+      });
+    }
+
+    function valueCounts(values) {
+      return values.reduce((counts, value) => {
+        counts.set(value, (counts.get(value) || 0) + 1);
+        return counts;
+      }, new Map());
+    }
+
+    const domainCounts = valueCounts(samples.map((sample) => sample.domain));
+    const speakerCounts = valueCounts(samples.map((sample) => sample.speaker));
+    const allLabels = samples.flatMap((sample) => sample.labels);
+    const labelCounts = valueCounts(allLabels);
+    addOptions(filters.domain, [...domainCounts.keys()].sort(), domainCounts, (value) => value);
+    addOptions(filters.speaker, [...speakerCounts.keys()].sort(), speakerCounts, (value) => value);
+    addOptions(filters.label, [...labelCounts.keys()].sort(), labelCounts, (value) => `{${value}}`);
+
+    function escapeHTML(value) {
+      return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function highlightedTranscript(text) {
+      return text.split(/(\{[^{}]+\}|<[^<>]+>)/g).map((part) => {
+        const escaped = escapeHTML(part);
+        if (part.startsWith("{")) return `<mark class="filler">${escaped}</mark>`;
+        if (part.startsWith("<")) return `<mark class="disfluency">${escaped}</mark>`;
+        return escaped;
+      }).join("");
+    }
+
+    function addBadge(container, text, className = "") {
+      const badge = document.createElement("span");
+      badge.className = `sample-badge ${className}`.trim();
+      badge.textContent = text;
+      container.appendChild(badge);
+    }
+
+    function renderSample() {
+      const hasMatches = filteredSamples.length > 0;
+      sampleCard.hidden = !hasMatches;
+      emptySample.hidden = hasMatches;
+      previousButton.disabled = filteredSamples.length < 2;
+      nextButton.disabled = filteredSamples.length < 2;
+      randomButton.disabled = filteredSamples.length < 2;
+
+      const count = document.getElementById("sample-count");
+      if (!hasMatches) {
+        count.textContent = `0 of ${samples.length} embedded Dev samples match`;
+        return;
+      }
+
+      sampleIndex = ((sampleIndex % filteredSamples.length) + filteredSamples.length) % filteredSamples.length;
+      const sample = filteredSamples[sampleIndex];
+      count.textContent = `Sample ${sampleIndex + 1} of ${filteredSamples.length} matching · ${samples.length} embedded Dev samples`;
+
+      const badges = document.getElementById("sample-badges");
+      badges.replaceChildren();
+      addBadge(badges, sample.domain);
+      addBadge(badges, sample.hasFiller ? "Contains interjection" : "Clean comparison", sample.hasFiller ? "filler-badge" : "");
+      sample.labels.forEach((label) => addBadge(badges, `{${label}}`, "filler-badge"));
+      if (sample.hasDisfluency) addBadge(badges, "Disfluency markup");
+
+      document.getElementById("sample-transcript").innerHTML = highlightedTranscript(sample.text);
+      document.getElementById("sample-speaker-value").textContent = sample.speaker;
+      document.getElementById("sample-profile").textContent = `${sample.speakerGender} · ${sample.speakerType}`;
+      document.getElementById("sample-duration").textContent = `${sample.duration.toFixed(2)} seconds`;
+      document.getElementById("sample-onscreen").textContent = sample.onScreen ? "Yes" : "No";
+      document.getElementById("sample-face-tracks").textContent = sample.faceTracks.length
+        ? `${sample.faceTracks.length} linked (${sample.faceTracks.map((track) => `#${track}`).join(", ")})`
+        : "None for this segment";
+      document.getElementById("sample-overlap").textContent = sample.overlapSeconds > 0
+        ? `${sample.overlapSeconds.toFixed(2)} seconds`
+        : "No overlap";
+    }
+
+    function applyFilters() {
+      filteredSamples = samples.filter((sample) => {
+        if (filters.domain.value && sample.domain !== filters.domain.value) return false;
+        if (filters.speaker.value && sample.speaker !== filters.speaker.value) return false;
+        if (filters.label.value && !sample.labels.includes(filters.label.value)) return false;
+        if (filters.filler.value === "filler" && !sample.hasFiller) return false;
+        if (filters.filler.value === "clean" && sample.hasFiller) return false;
+        return true;
+      });
+      sampleIndex = 0;
+      renderSample();
+    }
+
+    Object.values(filters).forEach((select) => select.addEventListener("change", applyFilters));
+    previousButton.addEventListener("click", () => { sampleIndex -= 1; renderSample(); });
+    nextButton.addEventListener("click", () => { sampleIndex += 1; renderSample(); });
+    randomButton.addEventListener("click", () => {
+      if (filteredSamples.length > 1) {
+        let nextIndex = sampleIndex;
+        while (nextIndex === sampleIndex) nextIndex = Math.floor(Math.random() * filteredSamples.length);
+        sampleIndex = nextIndex;
+        renderSample();
+      }
+    });
+    document.getElementById("sample-reset").addEventListener("click", () => {
+      Object.values(filters).forEach((select) => { select.value = ""; });
+      applyFilters();
+    });
+    renderSample();
   </script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+---
+description: Require explicit user approval for version-control and publication actions
+alwaysApply: true
+---
+
+# Explicit approval required
+
+- Never commit, push, force-push, merge, open or update a pull request, create
+  a branch, tag, or release, publish a site, trigger a deployment, or change
+  repository remotes without the user's explicit approval for that exact
+  action in the current call.
+- Editing files or configuring CI does not authorize committing, pushing, or
+  deployment.
+- Before an approved action, describe the exact command or external mutation
+  and ask the user to confirm.
+- Leave file changes uncommitted and unpushed by default.
+- Do not rely on approval from an earlier call, broad autonomy language,
+  stored credentials, or an existing workflow.

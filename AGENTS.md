@@ -41,6 +41,19 @@ generic chatbot, RAG application, or unrestricted experiment grid.
 
 Never delete or rewrite a completed/failed run to make a retry look successful.
 
+## Version control and publication approval
+
+- Never commit, push, open or update a pull request, create a tag or release,
+  publish a site, trigger a deployment, or change a remote unless the user
+  gives explicit approval for that exact action in the current call.
+- A request to edit files, configure a workflow, or prepare a website is not
+  permission to commit, push, publish, or deploy it.
+- Before any approved version-control or publication action, state exactly
+  what command or external change will occur and ask for confirmation.
+- Leave completed file changes uncommitted by default and report their status.
+- Do not infer approval from earlier calls, general autonomy instructions, or
+  the existence of credentials.
+
 ## Code and configuration
 
 - Reusable Python belongs under `src/whisper_filler_distill/`.
