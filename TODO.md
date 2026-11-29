@@ -15,46 +15,58 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
   - Evidence: `data/raw/ami/download_manifest.json`
 - [x] Create onboarding, collaboration, and experiment-tracking foundation.
   - Evidence: `README.md`, `AGENTS.md`, `docs/`, `experiments/`
-- [ ] Initialize and verify the Python 3.11 project environment.
-  - Acceptance: `python scripts/validate_foundation.py` and `pytest` pass in
-    the project environment.
+- [x] Initialize and verify the Python 3.11 project environment.
+  - Evidence: `python scripts/validate_foundation.py` and `pytest` pass in
+    `.venv` (15 tests).
 
 ## Phase 1 — Data access and frozen measurement
 
-- [!] Obtain the authorized VoxMM v1.0.x metadata archive.
-  - Owner: team
-  - Blocker: institutional-email access request
-  - Acceptance: archive provenance recorded; do not commit the archive.
-- [ ] Run a five-video VoxMM source-audio pilot.
-  - Depends on: VoxMM archive, `ffmpeg`, `yt-dlp`
-  - Acceptance: `download_report.csv` records every attempt.
-- [ ] Run the complete VoxMM source-audio audit.
-  - Acceptance: usable-video rate and failed URL list in `data_audit.json`.
-- [ ] Freeze video-level train/validation splits from official Dev.
-  - Acceptance: deterministic manifests, domain/filler-rate stratification,
-    no video overlap, tests that reject utterance-level splitting.
-- [ ] Implement content and verbatim reference generation.
-  - Acceptance: annotation delimiters stripped; spoken words preserved;
-    before/after segment counts recorded.
-- [ ] Freeze the filler lexicon and scorer.
-  - Acceptance: content WER, verbatim WER, filler P/R/F1, and insertion,
-    deletion, substitution rates with unit tests.
-- [ ] Prove the normalizer blind spot.
-  - Acceptance: tests show Whisper English normalization removes the frozen
-    filler list while the custom filler scorer retains it.
-- [ ] Audit filler BPE tokenization and normalized weight broadcasting.
-  - Acceptance: inventory and tests for whole-word weights over BPE pieces.
+- [x] Obtain the authorized VoxMM v1.0.x metadata archive.
+  - Evidence: `data/raw/large-dataset/` archives and
+    `docs/data/VOXMM_INVENTORY.md` (hashes, Dev/Test ID counts).
+  - Note: official Test transcripts remain unread.
+- [x] Run a five-video VoxMM source-audio pilot.
+  - Evidence: local WAV extract from `vmm_wav.zip` (no yt-dlp needed);
+    `data/processed/voxmm/pilot/download_report.csv` and
+    `data/processed/voxmm/pilot/data_audit.json` (5/5 ok).
+- [x] Run the complete VoxMM source-audio audit.
+  - Evidence: Dev-only local WAV audit
+    `data/processed/voxmm/full_audit/data_audit.json`
+    (247/247 ok, usable-video rate 1.0; Test IDs counted only).
+- [x] Freeze video-level train/validation splits from official Dev.
+  - Evidence: `data/processed/voxmm/splits/train_validation_by_video.json`
+    (220/27), `src/whisper_filler_distill/data/splits.py`, tests rejecting
+    utterance-level splitting.
+- [x] Implement content and verbatim reference generation.
+  - Evidence: `src/whisper_filler_distill/data/references.py` and pilot
+    `data/processed/voxmm/pilot/references.jsonl` (1610 segments).
+- [x] Freeze the filler lexicon and scorer.
+  - Evidence: `configs/scorer.yaml`,
+    `src/whisper_filler_distill/eval/scorer.py`, unit tests.
+- [x] Prove the normalizer blind spot.
+  - Evidence: `tests/test_scorer_and_splits.py` shows Whisper-like
+    normalization deletes fillers while content WER can stay 0 and filler
+    recall falls.
+- [x] Audit filler BPE tokenization and normalized weight broadcasting.
+  - Evidence: `data/processed/tokenization/whisper_small_en_filler_bpe.json`
+    and `src/whisper_filler_distill/tokenize/weight_broadcast.py` with unit test.
 
 ## Immediate milestone — AMI baseline
 
-- [ ] Run the AMI baseline end to end using all four canonical skills:
+- [x] Build AMI IHM test lexical filler inventory (no ASR).
+  - Evidence: `data/processed/ami/ihm_test_filler_inventory.json`
+    (12643 rows; filler-bearing segment rate ~0.201).
+
+- [~] Run the AMI baseline end to end using all four canonical skills:
   `track-experiment`, `analyze-experiments`, `update-research-progress`, and
   `audit-reproducibility`.
-  - Before execution: define normalized content WER, verbatim WER, filler
-    precision/recall/F1, and filler insertion/deletion/substitution rates in
-    the tracking schema.
-  - Acceptance: one successful immutable run record and one report-ready
-    evidence file generated from that run.
+  - Done so far: metric schema defined; playground dry-run metrics;
+    tracked rehearsal run `20261129T180714Z-B0-17f86534` completed;
+    `docs/research/REPORT_EVIDENCE.generated.md` regenerated.
+  - Still required: real Whisper AMI ASR pass (`--mode whisper`) once torch
+    is installed. Dry-run metrics are schema rehearsal only.
+  - Acceptance: one successful immutable ASR run record and one report-ready
+    evidence file from that model run.
 
 ## Phase 2 — Model and compute feasibility
 
@@ -127,10 +139,14 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
 
 ## Recurring work
 
-- [ ] Update `docs/research/WEEKLY_STATUS.md` every week.
-- [ ] Record every material scientific choice in
-  `docs/research/DECISIONS.md`.
-- [ ] Record failed runs through `scripts/experiment.py fail`; never erase
-  failed evidence.
+- [x] Update `docs/research/WEEKLY_STATUS.md` for the current readiness push.
+  - Evidence: evening/readiness entries in `docs/research/WEEKLY_STATUS.md`.
+- [x] Record material scientific choices for local VoxMM drop location.
+  - Evidence: D005 in `docs/research/DECISIONS.md`.
+- [x] Record cross-run lessons from tracking/AMI Hub failures.
+  - Evidence: F003–F005 in `docs/research/FAILURES.md`.
 - [ ] Update `docs/research/LITERATURE_LEDGER.md` when relevant work appears.
-- [ ] Keep experiment records and report claims synchronized.
+- [x] Keep experiment records and report claims synchronized for the dry-run
+  rehearsal.
+  - Evidence: `experiments/records/20261129T180714Z-B0-17f86534.json` and
+    `docs/research/REPORT_EVIDENCE.generated.md`.

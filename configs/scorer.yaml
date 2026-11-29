@@ -1,0 +1,15 @@
+schema_version: 1
+name: frozen_filler_scorer
+official_test_locked: true
+lexicon:
+  canonical:
+    uh: [uh, uhh]
+    um: [um, umm]
+    hmm: [hmm]
+    mhm: [mhm]
+  # Spellings counted as fillers for primary metrics.
+  surface_forms: [uh, uhh, um, umm, hmm, mhm, mm, mmm, erm, er]
+whisper_normalizer_fillers: [uh, um, hmm, mm, mhm, mmm]
+notes: >
+  Whisper English normalization may be used only for content WER.
+  Filler metrics must use this lexicon and the in-house scorer.

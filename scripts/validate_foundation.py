@@ -114,8 +114,25 @@ def main() -> int:
     else:
         warnings.append("AMI download manifest is absent (allowed on a fresh clone)")
 
-    voxmm_metadata = PROJECT_ROOT / "data" / "raw" / "voxmm" / "metadata"
-    if not voxmm_metadata.is_dir():
+    voxmm_metadata_dir = PROJECT_ROOT / "data" / "raw" / "voxmm" / "metadata"
+    voxmm_drop = PROJECT_ROOT / "data" / "raw" / "large-dataset"
+    voxmm_metadata_zip = voxmm_drop / "vmm_metadata.zip"
+    voxmm_split_zip = voxmm_drop / "vmm_split.zip"
+    if voxmm_metadata_dir.is_dir():
+        pass
+    elif voxmm_metadata_zip.is_file() and voxmm_split_zip.is_file():
+        audit = PROJECT_ROOT / "data" / "processed" / "voxmm" / "full_audit" / "data_audit.json"
+        if audit.is_file():
+            warnings.append(
+                "VoxMM archives present under data/raw/large-dataset/; "
+                "Dev usable-audio audit found at data/processed/voxmm/full_audit/"
+            )
+        else:
+            warnings.append(
+                "VoxMM archives present under data/raw/large-dataset/; "
+                "controlled prepare/extract and usable-audio audit remain pending"
+            )
+    else:
         warnings.append("VoxMM metadata is not available; primary data remains blocked")
 
     for warning in warnings:

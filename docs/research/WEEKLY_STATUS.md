@@ -1,5 +1,7 @@
 # Weekly project status
 
+Progress-report outline scaffolding: [`docs/paper/`](../paper/).
+
 ## 2026-11-23 to 2026-11-29
 
 ### Completed with evidence
@@ -41,6 +43,115 @@
 1. Obtain VoxMM metadata and run a five-video source-audio pilot.
 2. Freeze the video-level split and scorer.
 3. Audit filler tokenization.
+
+### Test lock
+
+Official VoxMM Test remains locked: **yes**.
+
+---
+
+## 2026-11-29 to 2026-11-29 (evening update)
+
+### Completed with evidence
+
+- Authorized VoxMM v1.0.0 archives recorded under `data/raw/large-dataset/`
+  with inventory hashes in `docs/data/VOXMM_INVENTORY.md`.
+- Labeling scheme documented in `docs/data/LABELING_SCHEME.md`.
+- Dev-only interactive sample browser prepared in
+  `project-introduction.html` (local/uncommitted until publication approval).
+- Publication-approval guardrails added to `AGENTS.md` and
+  `.cursor/rules/require-publication-approval.mdc`.
+
+### Results
+
+- No model or scientific evaluation result has been produced yet.
+- Development-side inventory only: 247 Dev IDs, 42 Test IDs counted, Test
+  transcripts unread.
+
+### Failures and lessons
+
+- Renamed repository roots can leave stale `.venv` shebang paths; repair or
+  recreate the environment after directory renames.
+- Agents must not commit, push, or deploy without explicit current-call
+  approval.
+
+### Decisions
+
+- D005: local VoxMM archive drop location under `data/raw/large-dataset/`.
+
+### Blockers
+
+- Controlled VoxMM prepare/extract and usable-audio audit not yet recorded.
+- Training host: provide T4-or-better GPU and working NVIDIA driver.
+- Frozen scorer and video-level splits not yet implemented.
+
+### Next actions
+
+1. Run a five-video VoxMM usable-audio pilot and record the audit.
+2. Freeze video-level train/validation splits and the filler scorer.
+3. Execute the tracked AMI baseline for the first report-ready evidence file.
+
+### Test lock
+
+Official VoxMM Test remains locked: **yes**.
+
+---
+
+## 2026-11-29 measurement bootstrap
+
+### Completed with evidence
+
+- Environment validation and 14 tests passing in `.venv`.
+- Five-video local VoxMM WAV pilot: 5/5 ok
+  (`data/processed/voxmm/pilot/data_audit.json`).
+- Deterministic Dev video split: 220 train / 27 validation.
+- Content/verbatim references for pilot segments.
+- Frozen filler lexicon/scorer and normalizer blind-spot tests.
+- AMI baseline playground added
+  (`scripts/playground_ami_baseline.py`, dry-run metrics written).
+
+### Results
+
+- Still no trained teacher/student result.
+- Dry-run AMI metrics are schema rehearsal only.
+
+### Blockers
+
+- Full VoxMM usable-audio audit not yet run.
+- Real AMI whisper baseline needs torch/transformers (and preferably GPU).
+
+### Next actions
+
+1. Install speech stack and run playground `--mode whisper --limit 2`.
+2. Register/finish that run through `scripts/experiment.py`.
+3. Complete full VoxMM usable-audio audit when ready.
+
+### Test lock
+
+Official VoxMM Test remains locked: **yes**.
+
+---
+
+## 2026-11-29 readiness push
+
+### Completed with evidence
+
+- Full Dev usable-audio audit: 247/247 ok (~101.6 h).
+- AMI IHM test lexical filler inventory (no ASR).
+- Whisper filler BPE inventory + weight-broadcast helper.
+- Evidence snapshot for drafting: `docs/paper/EVIDENCE_SNAPSHOT.md`.
+- Failure lessons F003–F005 recorded.
+
+### Results
+
+- Still no trained teacher/student result.
+- Dry-run B0 rehearsal remains schema-only.
+- AMI characterization: ~20.1% of IHM test segments contain lexicon fillers.
+
+### Next actions
+
+1. Install torch and run playground `--mode whisper --limit 2` for a real AMI ASR baseline.
+2. Begin progress-report drafting from `docs/paper/EVIDENCE_SNAPSHOT.md`.
 
 ### Test lock
 

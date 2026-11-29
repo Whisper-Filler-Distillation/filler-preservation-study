@@ -47,6 +47,24 @@ choice changes. Supersede them with a new ID.
 - **Consequences:** VoxMM access and usable-source-media audit are the active
   data blocker. Official VoxMM Test remains locked.
 
+## D005 — Local VoxMM archive drop location
+
+- **Date:** 2026-11-29
+- **Status:** accepted
+- **Decision:** Treat `data/raw/large-dataset/` as the current authorized
+  VoxMM v1.0.0 drop location for metadata, WAV, face tracks, splits, and the
+  interjection list. Keep archives ignored by git. Do not inspect official
+  Test transcripts until validation freezes thresholds and beta.
+- **Reason:** The authorized archives are present locally; continuing to
+  describe VoxMM as an access blocker would misstate project status.
+- **Alternatives considered:** Mass-extract WAVs into `data/raw/voxmm/`
+  immediately; rejected until a controlled prepare/extract and usable-audio
+  pilot are recorded.
+- **Consequences:** Remaining data work is prepare/extract, usable-audio
+  audit, frozen splits, and the scorer—not requesting access. Inventory and
+  labeling docs under `docs/data/` are required reading.
+- **Supersedes:** the “VoxMM access blocked” consequence of D004.
+
 ## Entry template
 
 ```markdown

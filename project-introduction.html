@@ -797,13 +797,13 @@
   <header class="topbar">
     <div class="topbar-inner">
       <span class="brand">AIE640 · Project Guide</span>
-      <span class="read-time">About 12 minutes · Simple-language overview</span>
+      <span class="read-time">Updated project status · Simple-language overview</span>
     </div>
   </header>
 
   <div class="hero">
     <div class="hero-inner">
-      <p class="eyebrow">Before we start building</p>
+      <p class="eyebrow">Progress-report ready · measurement first</p>
       <h1>What Does Distillation Lose?</h1>
       <p class="subtitle">A clear introduction to our study of filler words, Whisper, and what can disappear when a speech-recognition model is made smaller.</p>
       <div class="meta">
@@ -818,6 +818,7 @@
     <nav class="toc" aria-label="On this page">
       <strong>On this page</strong>
       <a href="#next-step">Next step</a>
+      <a href="#progress">Progress so far</a>
       <a href="#dataset">The dataset</a>
       <a href="#short-version">The short version</a>
       <a href="#problem">The problem</a>
@@ -837,25 +838,52 @@
       <section class="status-board" id="next-step">
         <p class="eyebrow">Project status · Start here</p>
         <h2>What happens next?</h2>
-        <p class="status-summary"><strong>First, verify the Python 3.11 environment and freeze the measurement pipeline.</strong> That means implementing the scorer, proving the normalizer blind spot, and preparing video-level splits before any model training begins.</p>
+        <p class="status-summary"><strong>The repository is ready for a progress report framed as data and measurement readiness.</strong> Measurement, audits, and tracking rehearsal are in place. The remaining scientific gaps are a real Whisper AMI ASR baseline and distillation results.</p>
 
         <div class="status-grid">
           <div class="status-item">
             <span class="status-label">Do now</span>
-            <p>Run the foundation checks, then implement the frozen filler lexicon, content/verbatim references, and scorer tests.</p>
+            <p>Draft the progress report from the evidence snapshot. Keep claims limited to inventory, audits, scorer readiness, and the dry-run tracking rehearsal.</p>
           </div>
           <div class="status-item">
-            <span class="status-label">In parallel</span>
-            <p>Obtain the authorized VoxMM archive. Access is currently blocked on the institutional-email request.</p>
+            <span class="status-label">Next scientific step</span>
+            <p>Install <code>torch</code> and run the AMI playground in Whisper mode for the first real ASR baseline. Official VoxMM Test stays locked.</p>
           </div>
           <div class="status-item">
-            <span class="status-label">Then</span>
-            <p>Run the tracked AMI baseline end to end and produce the first report-ready evidence file.</p>
+            <span class="status-label">After that</span>
+            <p>Begin teacher LoRA and the frozen student runs. Do not treat dry-run metrics as model findings.</p>
           </div>
         </div>
 
-        <p>The detailed tracker records dependencies and acceptance evidence. It is the source of truth when this summary and the implementation diverge.</p>
+        <p>The detailed tracker and evidence snapshot are the sources of truth when this summary and the implementation diverge.</p>
         <a class="tracker-link" href="https://github.com/Whisper-Filler-Distillation/filler-preservation-study/blob/main/TODO.md">Open the detailed TODO tracker →</a>
+      </section>
+
+      <section id="progress">
+        <p class="eyebrow">Where we are now</p>
+        <h2>Progress that is already evidenced</h2>
+        <p class="lead">These items are backed by local files, tests, or tracked experiment records. They are enough to write a progress report about readiness—not about distillation outcomes.</p>
+
+        <div class="data-stats">
+          <div class="stat"><strong>247/247</strong><span>Dev WAVs usable in the full local audit</span></div>
+          <div class="stat"><strong>101.6 h</strong><span>decoded Dev audio duration</span></div>
+          <div class="stat"><strong>220 / 27</strong><span>video-level train / validation split</span></div>
+          <div class="stat"><strong>15</strong><span>passing foundation tests</span></div>
+          <div class="stat"><strong>12,643</strong><span>AMI IHM test rows inventoried</span></div>
+          <div class="stat"><strong>~20.1%</strong><span>AMI segments with lexicon fillers</span></div>
+        </div>
+
+        <ul class="checklist">
+          <li>VoxMM inventory, labeling scheme, Dev sample browser, and Test-lock notes.</li>
+          <li>Frozen filler scorer, normalizer blind-spot tests, and Whisper BPE weight-broadcast audit.</li>
+          <li>Playground dry-run plus tracked rehearsal run <code>20261129T180714Z-B0-17f86534</code>.</li>
+          <li>Failure notes for Hub proxy denial and metrics-file finish mismatch.</li>
+          <li>Drafting pack: evidence snapshot and progress-report outline under <code>docs/paper/</code>.</li>
+        </ul>
+
+        <div class="warning">
+          <strong>Still missing for stronger claims:</strong> a real Whisper AMI ASR baseline (needs PyTorch) and any teacher/student distillation results. Dry-run metrics are schema rehearsal only.
+        </div>
       </section>
 
       <section id="dataset">
@@ -865,18 +893,18 @@
 
         <div class="data-stats">
           <div class="stat"><strong>289</strong><span>16 kHz mono WAV files</span></div>
-          <div class="stat"><strong>109.3 h</strong><span>total source audio</span></div>
+          <div class="stat"><strong>109.3 h</strong><span>total source audio in WAV archive</span></div>
           <div class="stat"><strong>247 + 42</strong><span>development videos + locked Test videos</span></div>
+          <div class="stat"><strong>247/247</strong><span>Dev WAVs usable in full local audit</span></div>
+          <div class="stat"><strong>101.6 h</strong><span>decoded Dev audio from the usable-audio audit</span></div>
           <div class="stat"><strong>101,985</strong><span>development utterance segments</span></div>
-          <div class="stat"><strong>80.4 h</strong><span>metadata-reported development utterance time</span></div>
-          <div class="stat"><strong>12</strong><span>conversation domains</span></div>
           <div class="stat"><strong>17,445</strong><span>segments with interjection markup</span></div>
           <div class="stat"><strong>21,940</strong><span>annotated interjection spans</span></div>
           <div class="stat"><strong>3,295</strong><span>segments with disfluency markup</span></div>
         </div>
 
         <div class="note">
-          <strong>Test remains locked:</strong> these transcript counts and examples were calculated only from the development side listed in the archive’s <code>train.txt</code>. We counted the 42 official Test IDs but did not inspect their transcripts or results.
+          <strong>Test remains locked:</strong> transcript counts, the sample browser, and the usable-audio audit use development IDs only. We counted the 42 official Test IDs but did not inspect their transcripts or evaluation outputs. Full Dev WAV audit evidence: <code>data/processed/voxmm/full_audit/data_audit.json</code>.
         </div>
 
         <h3>How the files are organized</h3>
@@ -889,6 +917,7 @@
 
         <h3>Explore real development utterances</h3>
         <p>Use the controls to compare fillers and clean speech across domains and speakers. The browser contains a balanced, embedded sample; it never reads from the locked Test split.</p>
+        <p class="note" id="sample-provenance"><strong>Provenance:</strong> 62 embedded Dev-only utterances across 12 domains (38 with interjections, 24 clean comparisons). This is a drafting/exploration sample, not the full corpus. Official Test transcripts were not inspected. Regenerate with <code>python scripts/build_voxmm_dev_samples.py --embed-html</code>.</p>
         <p class="legend"><span><mark class="filler">{filler}</mark> interjection</span><span><mark class="disfluency">&lt;text&gt;</mark> disfluent material</span><span>Unmarked text is ordinary lexical speech.</span></p>
 
         <div class="data-browser" id="data-browser">
@@ -1235,53 +1264,53 @@
 
       <section id="ami-baseline">
         <p class="eyebrow">Immediate research milestone</p>
-        <h2>Run one report-ready AMI baseline from start to finish</h2>
-        <p class="lead">Before the larger distillation study, we will use the downloaded AMI IHM test data to prove that our metrics, experiment tracking, analysis, and evidence pipeline work together.</p>
+        <h2>AMI: inventory done, ASR baseline still pending</h2>
+        <p class="lead">We already inventoried AMI IHM test transcripts for filler prevalence and rehearsed the tracking pipeline with a dry-run. A real Whisper AMI ASR baseline still needs PyTorch.</p>
 
         <div class="simple-answer">
-          <strong>Why it matters:</strong> this gives the draft paper an early traceable baseline and catches scoring or reproducibility problems before expensive model training begins. It validates the pipeline; it does not yet prove that compression causes filler loss.
+          <strong>Already evidenced:</strong> 12,643 AMI IHM test rows; about 20.1% contain lexicon fillers; playground dry-run completed; tracked rehearsal run <code>20261129T180714Z-B0-17f86534</code> exists and is labeled as schema rehearsal only.
         </div>
 
         <div class="cards">
           <div class="card">
             <span class="step-number">1</span>
-            <h3>Define metrics first</h3>
-            <p>Freeze content WER, verbatim WER, filler precision/recall/F1, and filler insertion, deletion, and substitution rates in the tracking schema.</p>
+            <h3>Done — metrics and inventory</h3>
+            <p>Frozen scorer metrics are defined. AMI lexical filler inventory lives under <code>data/processed/ami/</code>.</p>
           </div>
           <div class="card">
             <span class="step-number">2</span>
-            <h3>Run and analyze</h3>
-            <p>Use <strong>track-experiment</strong> and <strong>analyze-experiments</strong> to create an immutable run and interpret its limitations.</p>
+            <h3>Done — tracking rehearsal</h3>
+            <p>Dry-run metrics and an immutable run record prove the finish path. Use the <code>*.tracking.json</code> file for <code>experiment.py finish</code>.</p>
           </div>
           <div class="card">
             <span class="step-number">3</span>
-            <h3>Update and audit</h3>
-            <p>Use <strong>update-research-progress</strong> and <strong>audit-reproducibility</strong> to connect the result to the paper and verify its evidence.</p>
+            <h3>Next — Whisper ASR</h3>
+            <p>Install <code>torch</code>, then run <code>scripts/playground_ami_baseline.py --mode whisper --limit 2</code>.</p>
           </div>
           <div class="card">
             <span class="step-number">4</span>
-            <h3>Produce evidence</h3>
-            <p>Finish with one successful run record and one report-ready evidence file. The separately downloaded larger dataset remains a future-work stretch goal.</p>
+            <h3>Then — report evidence</h3>
+            <p>Finish that ASR run through the experiment CLI and regenerate report evidence before claiming AMI model numbers.</p>
           </div>
         </div>
       </section>
 
       <section id="first-step">
-        <p class="eyebrow">Where implementation begins</p>
-        <h2>Our first milestone is not model training</h2>
-        <p>Before using a GPU, we need to prove that the data and evaluation are reliable. The first implementation phase will therefore:</p>
+        <p class="eyebrow">Measurement foundation</p>
+        <h2>The first milestone is complete enough to draft</h2>
+        <p>The pre-training measurement foundation is now evidenced locally:</p>
         <ol>
-          <li>Create the project folder and reproducible Python environment.</li>
-          <li>Check whether VoxMM audio files are available and report the usable-video rate.</li>
-          <li>Implement video-level train and validation splitting.</li>
-          <li>Create the content and verbatim text references.</li>
-          <li>Build the frozen filler lexicon and scorer.</li>
-          <li>Add tests showing that Whisper normalization removes fillers while our filler scorer still counts them.</li>
-          <li>Audit how each filler is split into Whisper BPE tokens.</li>
+          <li>Python environment checks and 15 passing tests.</li>
+          <li>VoxMM Dev usable-audio audit at 247/247.</li>
+          <li>Video-level train/validation splitting with no utterance-level splits.</li>
+          <li>Content and verbatim reference generation.</li>
+          <li>Frozen filler lexicon/scorer and normalizer blind-spot tests.</li>
+          <li>Whisper filler BPE inventory with weight broadcasting.</li>
+          <li>AMI transcript filler inventory and tracking rehearsal.</li>
         </ol>
 
         <div class="simple-answer">
-          <strong>Why start here?</strong> If our data split leaks information or our scorer is wrong, every expensive training result becomes unreliable. Measurement must come first.
+          <strong>Progress-report framing:</strong> write about data and measurement readiness. Keep the next engineering step as a real Whisper AMI ASR baseline, then distillation.
         </div>
       </section>
 

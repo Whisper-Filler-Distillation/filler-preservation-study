@@ -5,7 +5,11 @@ Run all commands from the repository root.
 ## Current workspace status
 
 - **Downloaded:** AMI IHM `test` split, 4 Parquet shards, about 1.3 GB.
-- **Pending:** authorized VoxMM v1.0.x metadata archive and source-audio audit.
+- **Present locally:** authorized VoxMM v1.0.0 archives under
+  `data/raw/large-dataset/` (metadata, WAV, face tracks, splits, interjection
+  list). See [docs/data/VOXMM_INVENTORY.md](docs/data/VOXMM_INVENTORY.md).
+- **Pending:** controlled VoxMM prepare/extract, five-video usable-audio pilot,
+  and full usable-video audit.
 - **Not currently needed:** AMI IHM train/validation unless AMI becomes the
   primary fallback; AMI SDM unless the distant-microphone check is selected.
 
@@ -76,20 +80,27 @@ filler scorer.
 
 ## 3. VoxMM
 
-VoxMM is the primary corpus, but access cannot be automated:
+VoxMM is the primary corpus. The current local drop location is
+`data/raw/large-dataset/` (see the inventory doc). Keep archives private.
+Metadata is CC BY 4.0; source-media copyright remains with the original owners.
+
+If you are starting from a fresh machine without the local drop:
 
 1. Request VoxMM from <https://mm.kaist.ac.kr/projects/voxmm/> using an
    institutional email.
-2. Download the authorized v1.0.x metadata archive.
-3. Keep the archive private. Metadata is CC BY 4.0, while source-media
-   copyright remains with the original owners.
+2. Place the authorized v1.0.x archives under `data/raw/large-dataset/`.
+3. Record hashes in the inventory before any Test inspection.
 
-Extract and audit the archive without downloading source media:
+When using the prepare script with a single combined archive path:
 
 ```bash
 python scripts/00_prepare_voxmm.py \
   --archive /path/to/authorized/VoxMM.zip
 ```
+
+For the already-downloaded multi-file drop, keep the zips in
+`data/raw/large-dataset/` until a controlled prepare/extract step is recorded.
+Do not mass-extract the WAV archive into a git-tracked path.
 
 The official archive does not contain media. The script reads only source URLs
 present in the supplied metadata. After checking that your research use

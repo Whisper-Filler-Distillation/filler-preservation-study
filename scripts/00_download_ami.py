@@ -142,6 +142,13 @@ def main() -> int:
 
     result = subprocess.run(command, check=False)
     if result.returncode != 0:
+        print(
+            "\nHugging Face CLI failed while querying AMI.\n"
+            "If files already exist under data/raw/ami/, you can continue without\n"
+            "re-downloading. Common causes: network/proxy blocks or missing auth.\n"
+            f"Command exit code: {result.returncode}",
+            file=sys.stderr,
+        )
         return result.returncode
 
     if args.download:

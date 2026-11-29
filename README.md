@@ -21,15 +21,28 @@ result is valid when the frozen evaluation protocol is followed.
 
 ## Current status
 
+**Progress-report readiness:** the repository can support a progress report
+framed as **data and measurement readiness**. Remaining scientific gaps are a
+real Whisper AMI ASR baseline (needs `torch`) and any distillation results.
+
 - [x] Submitted project proposal
-- [x] Data download scripts
+- [x] Data download scripts and experiment-tracking foundation
 - [x] AMI IHM test split downloaded (4 Parquet shards, about 1.3 GB)
-- [ ] VoxMM access and source-audio audit
-- [ ] Frozen scorer and video-level split implementation
-- [ ] Teacher and student training
+- [x] Authorized VoxMM v1.0.0 archives under `data/raw/large-dataset/`
+- [x] Five-video local VoxMM WAV pilot (5/5 usable)
+- [x] Full VoxMM Dev usable-audio audit (**247/247**, ~101.6 h)
+- [x] Frozen Dev video-level splits (220/27), references, and filler scorer
+- [x] Normalizer blind-spot tests and Whisper filler BPE / weight-broadcast audit
+- [x] AMI IHM lexical filler inventory without ASR (~20.1% filler-bearing segments)
+- [x] Playground dry-run + tracked rehearsal run `20261129T180714Z-B0-17f86534`
+- [x] Foundation validation green; **15** tests passing
+- [x] Drafting aids: `docs/paper/EVIDENCE_SNAPSHOT.md`, outline, failure notes
+- [ ] Real Whisper AMI ASR baseline (`playground_ami_baseline.py --mode whisper`)
+- [ ] Teacher and student training / distillation results
 - [ ] Final evaluation, demo, report, and presentation
 
-See [TODO.md](TODO.md) for the complete phased tracker.
+See [TODO.md](TODO.md) for the complete phased tracker. Draft from
+[docs/paper/EVIDENCE_SNAPSHOT.md](docs/paper/EVIDENCE_SNAPSHOT.md).
 
 ## Hard scientific rules
 
@@ -52,7 +65,7 @@ experiments or research claims.
 The recommended environment is Python 3.11.
 
 ```bash
-cd /path/to/aie640
+cd /path/to/filler-preservation-study
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -91,8 +104,14 @@ python scripts/00_download_ami.py --download
 
 ### VoxMM
 
-VoxMM is the primary corpus. Its authorized metadata archive must be requested
-manually with an institutional email. After receiving it:
+VoxMM is the primary corpus. Authorized v1.0.0 archives are present locally
+under `data/raw/large-dataset/`. Inventory, hashes, and Test-lock notes are in
+[docs/data/VOXMM_INVENTORY.md](docs/data/VOXMM_INVENTORY.md). Annotation rules
+are in [docs/data/LABELING_SCHEME.md](docs/data/LABELING_SCHEME.md).
+
+Dev usable-audio audit is complete (247/247). Official Test remains locked.
+Re-run local audits with `scripts/00_audit_local_voxmm_wavs.py`. If you need
+the older combined-archive prepare path:
 
 ```bash
 python scripts/00_prepare_voxmm.py \
@@ -108,31 +127,33 @@ Full instructions and licensing notes are in
 
 ## Immediate AMI baseline plan
 
-The first report-ready milestone is an end-to-end baseline on the downloaded
-AMI IHM test data. This baseline is a complete rehearsal of the research
-workflow: define the filler metrics before execution, register the run, produce
-transcripts and measurements, analyze the result, update project progress, and
-audit the evidence for reproducibility.
+Measurement readiness for a progress report is in place. Already completed:
 
-This matters for the draft paper because it produces an early, traceable result
-and exposes problems in the scorer, tracking schema, or reporting pipeline
-before expensive distillation experiments begin. It is a baseline and pipeline
-validation result—not yet evidence about compression-induced filler loss.
+- AMI IHM lexical filler inventory (no ASR):
+  `data/processed/ami/ihm_test_filler_inventory.json`
+- Metric schema + playground dry-run:
+  `scripts/playground_ami_baseline.py`
+- Tracked rehearsal run: `20261129T180714Z-B0-17f86534`
+  (notes: dry-run scorer/schema rehearsal; **not** a model result)
+- Report evidence index:
+  `docs/research/REPORT_EVIDENCE.generated.md`
 
-The planned steps are:
+What remains for the scientific AMI ASR baseline is installing `torch` and
+running:
 
-1. Define normalized content WER, verbatim WER, filler precision/recall/F1,
-   and filler insertion/deletion/substitution rates in the tracking schema.
-2. Use `track-experiment` to register and execute the AMI baseline.
-3. Use `analyze-experiments` to check metrics, errors, and limitations.
-4. Use `update-research-progress` to connect the run to the draft paper and
-   task tracker.
-5. Use `audit-reproducibility` to verify the run, then generate one
-   report-ready evidence file.
+```bash
+python scripts/playground_ami_baseline.py --mode dry_run
+python scripts/playground_ami_baseline.py --mode whisper --limit 2
+python scripts/experiment.py start \
+  --run-family B0 \
+  --config configs/experiments/B0.yaml \
+  --command "python scripts/playground_ami_baseline.py --mode whisper --limit 2"
+python scripts/experiment.py finish \
+  --run-id <RUN_ID> \
+  --metrics artifacts/playground/ami_baseline/metrics.whisper.tracking.json
+```
 
-The separately downloaded larger dataset is a stretch goal. If time, licensing,
-audio availability, and compute permit, it can extend the study; otherwise it
-will be described as future work rather than blocking the AMI baseline.
+See [docs/PLAYGROUND_AMI_BASELINE.md](docs/PLAYGROUND_AMI_BASELINE.md).
 
 ## Experiment workflow
 
@@ -240,6 +261,9 @@ courses.
 - Working audio-in teacher-versus-student demo
 - 15–20 page report
 - 15-minute presentation plus 5-minute Q&A
+
+Progress-report drafting scaffolding (outline and evidence pointers only) lives
+under [docs/paper/](docs/paper/).
 
 The submitted proposal and `FINAL_PROJECT_GUIDELINE.md` at the repository root
 remain the scientific sources of truth.
