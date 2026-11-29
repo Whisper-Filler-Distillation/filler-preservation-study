@@ -220,6 +220,63 @@
       font-size: 1.08rem;
     }
 
+    .status-board {
+      margin: 0 0 5rem;
+      padding: clamp(1.4rem, 5vw, 2.4rem);
+      border: 1px solid #b9d8d1;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #e7f6f2, var(--surface));
+      box-shadow: var(--shadow);
+    }
+
+    .status-board h2 { margin-bottom: 0.8rem; }
+
+    .status-summary {
+      margin-bottom: 1.6rem;
+      color: #33464d;
+      font-size: 1.08rem;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin: 1.4rem 0;
+    }
+
+    .status-item {
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255, 254, 251, 0.86);
+    }
+
+    .status-label {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--teal);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .status-item p { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+
+    .tracker-link {
+      display: inline-block;
+      margin-top: 0.6rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 10px;
+      background: var(--teal);
+      color: white;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .tracker-link:hover, .tracker-link:focus-visible { background: #066d65; }
+
     .note, .warning {
       margin: 1.7rem 0;
       padding: 1.2rem 1.35rem;
@@ -523,6 +580,7 @@
     @media (max-width: 620px) {
       body { font-size: 16px; }
       .cards { grid-template-columns: 1fr; }
+      .status-grid { grid-template-columns: 1fr; }
       .speech-row { grid-template-columns: 1fr; gap: 0.1rem; }
       .plain-table { font-size: 0.82rem; }
       .plain-table th, .plain-table td { padding: 0.55rem; }
@@ -565,6 +623,7 @@
   <main class="layout">
     <nav class="toc" aria-label="On this page">
       <strong>On this page</strong>
+      <a href="#next-step">Next step</a>
       <a href="#short-version">The short version</a>
       <a href="#problem">The problem</a>
       <a href="#distillation">Distillation</a>
@@ -580,6 +639,30 @@
     </nav>
 
     <article>
+      <section class="status-board" id="next-step">
+        <p class="eyebrow">Project status · Start here</p>
+        <h2>What happens next?</h2>
+        <p class="status-summary"><strong>First, verify the Python 3.11 environment and freeze the measurement pipeline.</strong> That means implementing the scorer, proving the normalizer blind spot, and preparing video-level splits before any model training begins.</p>
+
+        <div class="status-grid">
+          <div class="status-item">
+            <span class="status-label">Do now</span>
+            <p>Run the foundation checks, then implement the frozen filler lexicon, content/verbatim references, and scorer tests.</p>
+          </div>
+          <div class="status-item">
+            <span class="status-label">In parallel</span>
+            <p>Obtain the authorized VoxMM archive. Access is currently blocked on the institutional-email request.</p>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Then</span>
+            <p>Run the tracked AMI baseline end to end and produce the first report-ready evidence file.</p>
+          </div>
+        </div>
+
+        <p>The detailed tracker records dependencies and acceptance evidence. It is the source of truth when this summary and the implementation diverge.</p>
+        <a class="tracker-link" href="https://github.com/Whisper-Filler-Distillation/filler-preservation-study/blob/main/TODO.md">Open the detailed TODO tracker →</a>
+      </section>
+
       <section id="short-version">
         <p class="eyebrow">Start here</p>
         <h2>The project in plain English</h2>
