@@ -1,15 +1,39 @@
-schema_version: 1
+schema_version: 2
 name: frozen_filler_scorer
 official_test_locked: true
+
 lexicon:
+  # Filler type -> spellings that count as that type, in references and
+  # hypotheses alike. Every type must be in whisper_normalizer_fillers so that
+  # content WER deletes it after canonicalization.
   canonical:
-    uh: [uh, uhh]
-    um: [um, umm]
-    hmm: [hmm]
-    mhm: [mhm]
-  # Spellings counted as fillers for primary metrics.
-  surface_forms: [uh, uhh, um, umm, hmm, mhm, mm, mmm, erm, er]
+    uh: [uh, uhh, uhhh, er]     # er: pending decision (issue #1)
+    um: [um, umm, ummm, erm]    # erm: pending decision (issue #1)
+    hmm: [hmm, hm, hmmm]
+    mhm: [mhm, mmhm, mhmm]
+    mm: [mm, mmm]
+
+  # Whisper's normalizer splits hyphens ("mm-hmm" -> "mm hmm" = two fillers).
+  # These forms are joined into one token before normalization.
+  hyphenated:
+    mm-hmm: mhm
+    mm-hm: mhm
+    uh-huh: uhhuh   # lexical (agreement), not a filler
+    uh-oh: uhoh
+    uh-uh: uhuh
+    mm-mm: mmmm     # lexical (refusal); not deleted by the normalizer
+    nuh-uh: nuhuh
+
+# How reference and hypothesis fillers are matched (issue #1, pending):
+#   count:     per-segment counts per type; position is ignored
+#   alignment: a filler matches only where the verbatim word alignment pairs it
+#              with the same filler
+filler_matching: count
+
 whisper_normalizer_fillers: [uh, um, hmm, mm, mhm, mmm]
+
 notes: >
-  Whisper English normalization may be used only for content WER.
-  Filler metrics must use this lexicon and the in-house scorer.
+  Content WER uses Whisper's EnglishTextNormalizer after canonicalization.
+  Verbatim WER and filler metrics use the same normalizer with filler deletion
+  and the mhm->hmm spelling entry disabled. Corpus metrics are micro-averaged
+  (summed counts), and 0/0 filler metrics are undefined, not 0.

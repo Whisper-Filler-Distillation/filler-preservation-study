@@ -24,7 +24,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from whisper_filler_distill.eval.scorer import score_transcripts
+from whisper_filler_distill.eval.scorer import aggregate, score_transcripts
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = PROJECT_ROOT / "artifacts" / "playground" / "ami_baseline"
@@ -40,6 +40,27 @@ METRIC_SCHEMA = {
     "filler.deletions": "Count of deleted fillers",
     "filler.substitutions": "Count of substituted fillers",
 }
+
+
+def corpus_metrics(scores: list) -> dict:
+    """Micro-averaged corpus metrics; undefined (0/0) values are omitted."""
+    corpus = aggregate(scores)
+    metrics = {
+        "content": {"wer": corpus["content_wer"]},
+        "verbatim": {"wer": corpus["verbatim_wer"]},
+        "filler": {
+            "precision": corpus["filler_precision"],
+            "recall": corpus["filler_recall"],
+            "f1": corpus["filler_f1"],
+            "insertions": corpus["filler_insertions"],
+            "deletions": corpus["filler_deletions"],
+            "substitutions": corpus["filler_substitutions"],
+        },
+    }
+    return {
+        group: {k: v for k, v in values.items() if v is not None}
+        for group, values in metrics.items()
+    }
 
 
 def write_metrics(path: Path, metrics: dict, notes: dict) -> Path:
@@ -59,19 +80,7 @@ def write_metrics(path: Path, metrics: dict, notes: dict) -> Path:
 def dry_run(output_dir: Path) -> Path:
     reference = "I um think we should uh wait"
     hypothesis = "I think we should wait"
-    score = score_transcripts(reference, hypothesis)
-    metrics = {
-        "content": {"wer": score.content_wer},
-        "verbatim": {"wer": score.verbatim_wer},
-        "filler": {
-            "precision": score.filler_precision,
-            "recall": score.filler_recall,
-            "f1": score.filler_f1,
-            "insertions": float(score.filler_insertions),
-            "deletions": float(score.filler_deletions),
-            "substitutions": float(score.filler_substitutions),
-        },
-    }
+    metrics = corpus_metrics([score_transcripts(reference, hypothesis)])
     out = output_dir / "metrics.dry_run.json"
     tracking = write_metrics(
         out,
@@ -143,20 +152,8 @@ def whisper_run(output_dir: Path, limit: int) -> Path:
         score = score_transcripts(str(row[text_col]), text)
         scores.append(score)
 
-    def mean(values: list[float]) -> float:
-        return sum(values) / len(values) if values else 0.0
-
-    metrics = {
-        "content": {"wer": mean([s.content_wer for s in scores])},
-        "verbatim": {"wer": mean([s.verbatim_wer for s in scores])},
-        "filler": {
-            "precision": mean([s.filler_precision for s in scores]),
-            "recall": mean([s.filler_recall for s in scores]),
-            "f1": mean([s.filler_f1 for s in scores]),
-            "insertions": float(sum(s.filler_insertions for s in scores)),
-            "deletions": float(sum(s.filler_deletions for s in scores)),
-            "substitutions": float(sum(s.filler_substitutions for s in scores)),
-        },
+    metrics = corpus_metrics(scores)
+    metrics |= {
         "efficiency": {
             "examples": float(len(scores)),
             "cuda": 1.0 if torch.cuda.is_available() else 0.0,
