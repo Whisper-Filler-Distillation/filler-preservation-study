@@ -2,7 +2,7 @@ schema_version: 1
 # Teacher (B0): LoRA on VoxMM train, merged before distillation.
 # Hyperparameters are starting points; lock them after the 200-step pilot.
 model: openai/whisper-small.en
-revision: null # pin a commit hash before the main run
+revision: e8727524f962ee844a7319d92be39ac1bd25655a # resolved in the 200-step pilot
 seed: 640
 labels: verbatim_ref
 lora:

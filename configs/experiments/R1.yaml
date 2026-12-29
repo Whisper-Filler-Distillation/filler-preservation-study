@@ -6,7 +6,7 @@ seed: 640
 data:
   pseudo_labels: teacher
   filter: normalized_wer
-  normalized_wer_threshold: null
+  normalized_wer_threshold: 0.10 # Distil-Whisper paper value (D007, proposed)
   tune_threshold_on: validation
   official_test_locked: true
 student:

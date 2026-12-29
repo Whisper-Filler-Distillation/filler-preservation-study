@@ -7,7 +7,9 @@ data:
   pseudo_labels: teacher
   filter: dual
   content_criterion: normalized_wer
-  filler_criterion: null
+  normalized_wer_threshold: 0.10 # same as R1
+  filler_criterion: filler_errors # ins + del + sub filler events (D007, proposed)
+  filler_threshold: 0
   tune_thresholds_on: validation
   hour_match_if_population_differs: true
   official_test_locked: true

@@ -56,6 +56,19 @@ Wrap every run with `scripts/experiment.py start/finish` (see
 `docs/EXPERIMENT_TRACKING.md`). Copy `artifacts/runs/<run_id>/` back to
 private storage before the Colab session ends.
 
+## 6. Students (after the gate passes)
+
+```bash
+python scripts/03_cache_pseudolabels.py --help   # teacher labels, resumable
+python scripts/04_filter_audit_h2.py --help      # R1/R3 retained ids, H2 audit
+python scripts/05_train_student.py --help        # --run R1|R2|R3|B1
+python scripts/06b_compare_runs.py --help        # paired video bootstrap
+```
+
+Lock `configs/distill.yaml` after a short speed check. Filter thresholds are
+proposed in D007 (`docs/research/DECISIONS.md`). An interrupted student run
+restarts from step 0. These steps have not yet been run on a GPU.
+
 ## Smoke test on CPU (no GPU, a few rows)
 
 ```bash

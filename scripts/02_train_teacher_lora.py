@@ -55,15 +55,17 @@ def main() -> int:
     train = cfg["train"]
     max_steps = args.max_steps or train["max_steps"]
     model_name = args.model or cfg["model"]
+    # The pinned hash belongs to the config model, not to an override.
+    revision = None if args.model else cfg["revision"]
     random.seed(cfg["seed"])
     torch.manual_seed(cfg["seed"])
     device = "cuda" if torch.cuda.is_available() else "cpu"
     use_fp16 = train["fp16"] and device == "cuda"
 
     rows = read_jsonl(args.train_manifest)[: args.limit]
-    processor = WhisperProcessor.from_pretrained(model_name, revision=cfg["revision"])
+    processor = WhisperProcessor.from_pretrained(model_name, revision=revision)
     model = WhisperForConditionalGeneration.from_pretrained(
-        model_name, revision=cfg["revision"]
+        model_name, revision=revision
     )
     lora = cfg["lora"]
     model = get_peft_model(

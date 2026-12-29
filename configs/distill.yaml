@@ -1,0 +1,14 @@
+schema_version: 1
+# Shared by every student run, so runs differ only in configs/experiments/<run>.yaml.
+# Every run takes the same number of steps: pools of different size then give the
+# same number of training examples. Lock after the first student speed check.
+train:
+  max_steps: 4000
+  batch_size: 16
+  learning_rate: 1.0e-4
+  warmup_steps: 200
+  weight_decay: 0.0
+  fp16: true
+  num_workers: 2
+  log_every: 50
+max_label_tokens: 448

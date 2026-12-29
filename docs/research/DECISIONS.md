@@ -104,3 +104,30 @@ choice changes. Supersede them with a new ID.
 - **Consequences:** Required follow-up and interpretation.
 - **Supersedes:** DNNN or none.
 ```
+
+## D007 — Pseudo-label filters and reduced run set for the 6 January deadline
+
+- **Date:** 2026-12-28
+- **Status:** proposed (needs both team members)
+- **Decision:**
+  - The R1/R2 filter is normalized WER <= 0.10 with the scorer's content
+    normalization (canonical filler spelling, then Whisper's normalizer).
+  - R3 adds a filler criterion: zero filler insertions, deletions and
+    substitutions (`filler_errors <= 0`).
+  - All students train for the same number of steps, so pools of different size
+    give the same number of training examples. Retained hours are still reported.
+  - Runs: B0-pre, B0, R1, R2, R3; B1 if time allows. R4, R5, B3, AMI and beam
+    search are dropped and reported as limitations.
+  - One teacher, no cross-training: 2000 steps x 16 segments is under half an
+    epoch of the 77,310 training segments, so none is seen twice.
+- **Reason:** VoxMM writes most fillers as `uhh`/`umm`. Whisper's released
+  normalizer deletes only 129 of 14,922 filler tokens in the training manifest
+  (0.9%), so on raw VoxMM spelling the standard filter is not blind to fillers.
+  Canonical spelling restores the behavior the filter has on `uh`/`um` corpora.
+- **Alternatives considered:** The released normalizer on raw spelling; kept as
+  `R1_released_normalizer` in the audit, not trained on.
+- **Consequences:** After canonicalization, filler-only differences leave
+  normalized WER unchanged by construction; that part of H2 is a property, not a
+  finding. The empirical part is how many filler-divergent pseudo-labels the
+  filter admits. Thresholds are fixed a priori, not tuned on validation, for lack
+  of time. State both in the report.
