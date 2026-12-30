@@ -65,6 +65,32 @@ choice changes. Supersede them with a new ID.
   labeling docs under `docs/data/` are required reading.
 - **Supersedes:** the “VoxMM access blocked” consequence of D004.
 
+## D006 — Scorer v2: Whisper normalizer and canonical filler spellings
+
+- **Date:** 2026-11-30
+- **Status:** proposed (issue #1)
+- **Decision:** Content WER uses Whisper's `EnglishTextNormalizer`
+  (`whisper-normalizer` package). Verbatim WER and filler metrics use the same
+  normalizer with filler deletion and the `mhm -> hmm` spelling entry
+  disabled. Before normalization, filler spellings are mapped to one type and
+  hyphenated forms are joined (`mm-hmm` -> `mhm`, `uh-huh` -> `uhhuh`); both
+  maps live in `configs/scorer.yaml` (`schema_version: 2`). Corpus metrics are
+  micro-averaged from summed counts; 0/0 filler metrics are undefined, not 0.
+- **Reason:** On Whisper-style output the v1 scorer counted punctuation as
+  words (verbatim WER 1.20 for a correct transcript), split `Mm-hmm` into two
+  fillers, scored `umm`/`Um` as different types, and used a simplified
+  normalizer that did not match Whisper's (`two` vs `2`). H2 is a claim about
+  Whisper's normalizer, so content WER must use it.
+- **Alternatives considered:** Keep the simplified normalizer and only strip
+  punctuation; rejected because content WER would still differ from the
+  standard Whisper evaluation.
+- **Open choices (defaults in `scorer.yaml`):** `erm`/`er` map to `um`/`uh`;
+  `filler_matching: count` (status quo) with `alignment` available.
+- **Consequences:** All scores produced with v1 are superseded. B0 and draft
+  numbers must use v2. `TODO.md` "Freeze the filler lexicon and scorer" stays
+  open until this decision is accepted.
+- **Supersedes:** the scorer part of the Phase 1 freeze.
+
 ## Entry template
 
 ```markdown

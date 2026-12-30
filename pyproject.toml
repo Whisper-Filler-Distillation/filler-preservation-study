@@ -10,6 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
   "PyYAML>=6.0.2,<7",
+  "whisper-normalizer>=0.1.12,<2",
 ]
 
 [project.optional-dependencies]
