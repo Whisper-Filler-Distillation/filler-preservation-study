@@ -1,0 +1,12 @@
+schema_version: 1
+# Segment manifests for training and evaluation (VoxMM Dev only).
+sample_rate: 16000
+labels: verbatim_ref
+filters:
+  # Pending decision (meeting list item 12): add singing/beep markers once
+  # their VoxMM markup is confirmed. Counts before/after each filter are logged.
+  drop_overlapped: true
+  drop_text_patterns:
+    - "(inaudible)"
+  min_seconds: 0.5
+  max_seconds: 30.0 # Whisper's input window
