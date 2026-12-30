@@ -6,12 +6,12 @@ needs a speech stack.
 
 ## What I already generated for you
 
-- Environment checks passing (`validate_foundation.py`, 14 tests)
+- Environment checks passing (`validate_foundation.py`, 33 tests)
 - Local five-video VoxMM WAV pilot under `data/processed/voxmm/pilot/`
 - Dev video-level splits under `data/processed/voxmm/splits/`
 - Content/verbatim references for the pilot
-- Frozen filler lexicon/scorer under `configs/scorer.yaml` and
-  `src/whisper_filler_distill/eval/`
+- Frozen schema-v2 filler lexicon/scorer under `configs/scorer.yaml` and
+  `src/whisper_filler_distill/eval/` (alignment matching; accepted D006)
 
 ## What you run for the AMI baseline model pass
 

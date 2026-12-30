@@ -1,0 +1,57 @@
+{
+  "artifacts_dir": "artifacts/runs/20261202T095214Z-B0-a406411e",
+  "command": "python scripts/playground_ami_baseline.py --mode dry_run",
+  "config": {
+    "path": "configs/experiments/B0.yaml",
+    "sha256": "d3ea4bdb574a58c237d8d8dea3dab512f3876091fad1f512920377e33e27b379"
+  },
+  "created_at": "2026-12-02T09:52:14.915746+00:00",
+  "datasets": [
+    {
+      "path": "data/raw/ami/download_manifest.json",
+      "sha256": "3ddddf472ca73bf23292a56b5aa464598389b4dc4fc45c5ed149c56bffc74d7e"
+    }
+  ],
+  "failure": null,
+  "git": {
+    "available": true,
+    "commit": "c0635df2e507e8db0a857d1046e4a58f74962f83",
+    "diff_sha256": "c291296f98f4c104fac25d4ea1a27838c11f6ca6b72d67d4c0cb32edd73703e5",
+    "dirty": true,
+    "status_sha256": "a14ccb7b4227ec1081baf9886df0dfec1eb1c125b26009a1b695b396a1bba59d"
+  },
+  "hardware": {
+    "cuda_visible_devices": null,
+    "gpu": null,
+    "hostname": "BYTE-ME",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.43",
+    "processor": null,
+    "python": "3.11.18"
+  },
+  "metrics": {
+    "content.wer": 0.0,
+    "filler.deletions": 2.0,
+    "filler.f1": 0.0,
+    "filler.insertions": 0.0,
+    "filler.recall": 0.0,
+    "filler.substitutions": 0.0,
+    "verbatim.wer": 0.2857142857142857
+  },
+  "metrics_source": {
+    "path": "artifacts/playground/ami_baseline/metrics.dry_run.tracking.json",
+    "sha256": "6241a9c5ae74e55657669e3dcbec06d7c98890aa6fc6df46d21ce0fb8245ecb2"
+  },
+  "mlflow": {
+    "error": null,
+    "run_id": "db7ed1190dcd45d8a93654b2c5e306a6",
+    "tracking_uri": "sqlite:////home/sina/Desktop/filler-preservation-study/artifacts/mlflow/mlflow.db"
+  },
+  "notes": "Scorer v2 schema rehearsal with alignment matching; not a model result. Supersedes scorer-v1 rehearsal for drafting.",
+  "record_path": "experiments/records/20261202T095214Z-B0-a406411e.json",
+  "run_family": "B0",
+  "run_id": "20261202T095214Z-B0-a406411e",
+  "schema_version": 1,
+  "seed": 640,
+  "status": "completed",
+  "updated_at": "2026-12-02T09:52:39.622616+00:00"
+}

@@ -31,11 +31,12 @@ real Whisper AMI ASR baseline (needs `torch`) and any distillation results.
 - [x] Authorized VoxMM v1.0.0 archives under `data/raw/large-dataset/`
 - [x] Five-video local VoxMM WAV pilot (5/5 usable)
 - [x] Full VoxMM Dev usable-audio audit (**247/247**, ~101.6 h)
-- [x] Frozen Dev video-level splits (220/27), references, and filler scorer
-- [x] Normalizer blind-spot tests and Whisper filler BPE / weight-broadcast audit
+- [x] Frozen Dev video-level splits (220/27), references, and schema-v2 scorer
+- [x] Official Whisper-normalizer tests, alignment-based filler matching, and
+      Whisper filler BPE / weight-broadcast audit
 - [x] AMI IHM lexical filler inventory without ASR (~20.1% filler-bearing segments)
-- [x] Playground dry-run + tracked rehearsal run `20261129T180714Z-B0-17f86534`
-- [x] Foundation validation green; **15** tests passing
+- [x] Scorer-v2 dry-run + tracked rehearsal `20261202T095214Z-B0-a406411e`
+- [x] Foundation validation green; **33** tests passing
 - [x] Drafting aids: `docs/paper/EVIDENCE_SNAPSHOT.md`, outline, failure notes
 - [ ] Real Whisper AMI ASR baseline (`playground_ami_baseline.py --mode whisper`)
 - [ ] Teacher and student training / distillation results
@@ -133,8 +134,10 @@ Measurement readiness for a progress report is in place. Already completed:
   `data/processed/ami/ihm_test_filler_inventory.json`
 - Metric schema + playground dry-run:
   `scripts/playground_ami_baseline.py`
-- Tracked rehearsal run: `20261129T180714Z-B0-17f86534`
-  (notes: dry-run scorer/schema rehearsal; **not** a model result)
+- Tracked scorer-v2 rehearsal run: `20261202T095214Z-B0-a406411e`
+  (alignment matching; **not** a model result)
+- The earlier scorer-v1 rehearsal `20261129T180714Z-B0-17f86534` is retained
+  for provenance but superseded for drafting.
 - Report evidence index:
   `docs/research/REPORT_EVIDENCE.generated.md`
 

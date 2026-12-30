@@ -23,3 +23,7 @@ or untracked metric claims here.
 - [PROGRESS_REPORT_OUTLINE.md](PROGRESS_REPORT_OUTLINE.md) — section headers
   and evidence pointers for a mid-term / progress check-in draft
 - [EVIDENCE_SNAPSHOT.md](EVIDENCE_SNAPSHOT.md) — claim-ready facts with paths
+- [IEEE_PROGRESS_REPORT.pdf](IEEE_PROGRESS_REPORT.pdf) — generated four-page
+  IEEE-style progress report, framed as data and measurement readiness
+- [IEEE_PROGRESS_REPORT.html](IEEE_PROGRESS_REPORT.html) — editable,
+  print-ready source for the PDF

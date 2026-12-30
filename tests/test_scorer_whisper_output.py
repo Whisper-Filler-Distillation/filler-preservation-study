@@ -144,11 +144,11 @@ def test_aggregate_is_micro_average() -> None:
 
 def test_alignment_matching_uses_position() -> None:
     raw = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
-    raw["filler_matching"] = "alignment"
-    config = parse_scorer_config(raw)
+    raw["filler_matching"] = "count"
+    count_config = parse_scorer_config(raw)
     ref, hyp = "uh i went home um", "Um, I went home."
-    by_count = score_transcripts(ref, hyp)
-    by_alignment = score_transcripts(ref, hyp, config=config)
+    by_count = score_transcripts(ref, hyp, config=count_config)
+    by_alignment = score_transcripts(ref, hyp)
     assert by_count.filler_matches == 1  # count ignores position
     assert by_alignment.filler_matches == 0
     assert by_alignment.filler_substitutions == 1  # uh -> um at the same position
