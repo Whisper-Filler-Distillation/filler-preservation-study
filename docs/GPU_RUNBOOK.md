@@ -61,13 +61,15 @@ private storage before the Colab session ends.
 ```bash
 python scripts/03_cache_pseudolabels.py --help   # teacher labels, resumable
 python scripts/04_filter_audit_h2.py --help      # R1/R3 retained ids, H2 audit
-python scripts/05_train_student.py --help        # --run R1|R2|R3|B1
+python scripts/05_train_student.py --help        # --run R1|R2|R3|R4|R5|B1|B3
 python scripts/06b_compare_runs.py --help        # paired video bootstrap
 ```
 
 Lock `configs/distill.yaml` after a short speed check. Filter thresholds are
-proposed in D007 (`docs/research/DECISIONS.md`). An interrupted student run
-restarts from step 0. These steps have not yet been run on a GPU.
+proposed in D007 and the remaining runs in D008 (`docs/research/DECISIONS.md`):
+R4 takes `--filler-beta 2` or `4`, R5 takes `--recipe` with the validation-best
+4-layer run. An interrupted student run
+restarts from step 0.
 
 ## Smoke test on CPU (no GPU, a few rows)
 

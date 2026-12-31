@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from whisper_filler_distill.data.manifest import load_segment_audio
+from whisper_filler_distill.tokenize.weight_broadcast import filler_token_weights
 
 
 def label_ids(
@@ -29,6 +30,7 @@ class SegmentCollator:
         max_tokens: int,
         decoder_start_id: int,
         sample_rate: int = 16000,
+        filler_beta: float | None = None,
     ):
         self.processor = processor
         self.audio_dir = audio_dir
@@ -36,6 +38,7 @@ class SegmentCollator:
         self.max_tokens = max_tokens
         self.decoder_start_id = decoder_start_id
         self.sample_rate = sample_rate
+        self.filler_beta = filler_beta
 
     def __call__(self, rows: list[dict]) -> dict:
         import torch
@@ -57,4 +60,14 @@ class SegmentCollator:
         padded = torch.full((len(rows), width), -100, dtype=torch.long)
         for i, ids in enumerate(labels):
             padded[i, : len(ids)] = torch.tensor(ids, dtype=torch.long)
-        return {"input_features": features, "labels": padded}
+        batch = {"input_features": features, "labels": padded}
+        if self.filler_beta is not None:
+            weights = torch.ones(padded.shape)
+            for i, ids in enumerate(labels):
+                weights[i, : len(ids)] = torch.tensor(
+                    filler_token_weights(
+                        self.processor.tokenizer, ids, self.filler_beta
+                    )
+                )
+            batch["token_weights"] = weights
+        return batch

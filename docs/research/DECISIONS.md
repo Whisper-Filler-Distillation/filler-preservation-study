@@ -131,3 +131,28 @@ choice changes. Supersede them with a new ID.
   finding. The empirical part is how many filler-divergent pseudo-labels the
   filter admits. Thresholds are fixed a priori, not tuned on validation, for lack
   of time. State both in the report.
+
+## D008 — Restore R4, R5 and B3 before the official Test
+
+- **Date:** 2026-12-31
+- **Status:** proposed (needs both team members)
+- **Decision:**
+  - R4, R5 and B3 run as planned in the guideline, one seed each (640), with the
+    same 4000 steps as every other student.
+  - R4 = R3 plus a filler-event weight. A filler word adds `beta - 1` to its token
+    loss (CE and KL), spread over its BPE pieces; `beta = 1` is exactly R3. Train
+    `beta` 2 and 4.
+  - B3 = R2 without the WER filter, on a random subset with the hours of the R2 pool.
+  - Selection rule, on validation with seed 640: highest filler F1 among runs whose
+    content WER is at most 1.0 point above R2. It picks the R4 `beta` (2 or 4; if
+    neither qualifies, the one with lower content WER) and then the 4-layer run
+    (R1-R4) whose recipe R5 uses.
+  - Official Test covers the earlier models plus the selected R4, R5 and B3. The
+    primary comparison stays R2 -> R3.
+- **Reason:** D007 dropped these runs for lack of time, but a student takes about
+  7.5 minutes to train on an A100. H4, H5 and the no-filter baseline can be tested.
+- **Alternatives considered:** Keep them as limitations (D007).
+- **Consequences:** R1-R3 validation results were known when the rule was written;
+  R4 results were not. One seed per new run, so small differences are not
+  conclusive. AMI and beam search stay dropped unless the team decides otherwise.
+- **Supersedes:** the run set of D007; its filters stay.
