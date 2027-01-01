@@ -484,7 +484,11 @@ class ExperimentStore:
         self.experiments_dir.mkdir(parents=True, exist_ok=True)
         temporary = self.ledger_path.with_suffix(".csv.tmp")
         with temporary.open("w", encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=LEDGER_FIELDS)
+            writer = csv.DictWriter(
+                handle,
+                fieldnames=LEDGER_FIELDS,
+                lineterminator="\n",
+            )
             writer.writeheader()
             for record in self.list_records():
                 writer.writerow(

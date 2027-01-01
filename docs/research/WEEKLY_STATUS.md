@@ -159,5 +159,63 @@ Official VoxMM Test remains locked: **yes**.
 
 ---
 
+## 2026-11-29 progress-report draft
+
+### Completed with evidence
+
+- Generated a four-page IEEE-style progress report:
+  `docs/paper/IEEE_PROGRESS_REPORT.pdf`.
+- Preserved an editable print source:
+  `docs/paper/IEEE_PROGRESS_REPORT.html`.
+- Refreshed `docs/research/REPORT_EVIDENCE.generated.md` from immutable
+  experiment records.
+- Re-ran foundation validation and all 15 tests successfully before rendering.
+
+### Reporting boundary
+
+- The report is framed as data and measurement readiness.
+- The completed B0 record is identified as dry-run schema rehearsal, not a
+  model result.
+- Real AMI Whisper baseline and all teacher/student distillation results remain
+  pending.
+
+### Test lock
+
+Official VoxMM Test remains locked: **yes**.
+
+---
+
+## 2026-12-02 scorer-v2 integration
+
+### Completed with evidence
+
+- Integrated the scorer-v2 work from PR #2 locally without committing or
+  publishing it.
+- Accepted D006: standard Whisper English normalization for content WER,
+  config-driven filler canonicalization, corpus micro-aggregation, and
+  undefined 0/0 filler metrics.
+- Froze alignment-based filler matching as primary and retained count matching
+  as a diagnostic.
+- Canonicalized `er`/`erm` to `uh`/`um`; the Dev-only annotation inventory
+  contains 117 `er` and 240 `erm` events.
+- Regenerated the dependency lock without the PR's macOS ARM platform target.
+- Foundation validation passed and all 33 tests passed.
+- Completed immutable scorer-v2 rehearsal run
+  `20261202T095214Z-B0-a406411e`.
+
+### Reporting boundary
+
+- The prior scorer-v1 rehearsal `20261129T180714Z-B0-17f86534` remains
+  preserved but is superseded for drafting.
+- The new rehearsal validates scoring/tracking glue only. It is not a Whisper
+  AMI model result.
+- Real AMI ASR, teacher adaptation, and student distillation remain pending.
+
+### Test lock
+
+Official VoxMM Test remains locked: **yes**.
+
+---
+
 Append each new weekly update using `docs/templates/WEEKLY_UPDATE.md`. Do not
 rewrite prior weeks to match later outcomes.

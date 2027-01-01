@@ -140,7 +140,7 @@ def whisper_run(output_dir: Path, limit: int) -> Path:
     )
 
     scores = []
-    for index, row in rows.iterrows():
+    for _index, row in rows.iterrows():
         audio = row.get("audio")
         if not isinstance(audio, dict) or "array" not in audio:
             raise SystemExit(

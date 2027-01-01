@@ -16,7 +16,7 @@ evidence. Leave missing results explicitly marked as pending.
 - Local VoxMM v1.0.0 drop: `data/raw/large-dataset/`
 - Counts: 247 Dev videos, 42 Test IDs counted only, 289 WAV/metadata files
 - Secondary AMI IHM test download: `data/raw/ami/download_manifest.json`
-- State clearly: usable-audio pilot / full audit still pending
+- Full Dev usable-audio audit: 247/247, ~101.6 h; official Test locked
 
 ## 3. Labeling scheme
 
@@ -42,11 +42,11 @@ evidence. Leave missing results explicitly marked as pending.
 ## 6. Immediate next steps
 
 - Pointers: `TODO.md`, `docs/research/WEEKLY_STATUS.md`
-1. Environment verification recorded as complete
-2. VoxMM prepare/extract + five-video usable-audio pilot
-3. Frozen video-level Dev splits + content/verbatim refs
-4. Frozen filler scorer + normalizer blind-spot tests
-5. First tracked AMI baseline run + report-ready evidence file
+1. Install/pin the speech stack and run a real Whisper AMI smoke baseline
+2. Pin model revisions, Distil-Whisper commit, environment, and seeds
+3. Implement 4-/2-layer student initialization and the 200-step compute pilot
+4. Adapt and gate the teacher before pseudo-label generation
+5. Run the H2 filter audit, then the frozen sequential experiment matrix
    - Playground: `scripts/playground_ami_baseline.py` and
      `docs/PLAYGROUND_AMI_BASELINE.md`
 
@@ -54,8 +54,8 @@ evidence. Leave missing results explicitly marked as pending.
 
 - Official VoxMM Test remains locked: yes
 - GPU host still required for training
-- No completed scientific runs yet
-  (`docs/research/REPORT_EVIDENCE.generated.md`)
+- No completed model-bearing scientific runs yet; scorer-v2 dry-run evidence
+  is schema rehearsal only (`docs/research/REPORT_EVIDENCE.generated.md`)
 
 ## 8. References to cite when drafting
 

@@ -7,8 +7,10 @@ lexicon:
   # hypotheses alike. Every type must be in whisper_normalizer_fillers so that
   # content WER deletes it after canonicalization.
   canonical:
-    uh: [uh, uhh, uhhh, er]     # er: pending decision (issue #1)
-    um: [um, umm, ummm, erm]    # erm: pending decision (issue #1)
+    # VoxMM Dev contains annotated er/erm events. Treat these as dialectal
+    # spellings of uh/um so model spelling differences are not filler errors.
+    uh: [uh, uhh, uhhh, er]
+    um: [um, umm, ummm, erm]
     hmm: [hmm, hm, hmmm]
     mhm: [mhm, mmhm, mhmm]
     mm: [mm, mmm]
@@ -24,11 +26,11 @@ lexicon:
     mm-mm: mmmm     # lexical (refusal); not deleted by the normalizer
     nuh-uh: nuhuh
 
-# How reference and hypothesis fillers are matched (issue #1, pending):
+# How reference and hypothesis fillers are matched:
 #   count:     per-segment counts per type; position is ignored
 #   alignment: a filler matches only where the verbatim word alignment pairs it
 #              with the same filler
-filler_matching: count
+filler_matching: alignment
 
 whisper_normalizer_fillers: [uh, um, hmm, mm, mhm, mmm]
 

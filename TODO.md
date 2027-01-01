@@ -17,7 +17,7 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
   - Evidence: `README.md`, `AGENTS.md`, `docs/`, `experiments/`
 - [x] Initialize and verify the Python 3.11 project environment.
   - Evidence: `python scripts/validate_foundation.py` and `pytest` pass in
-    `.venv` (15 tests).
+    `.venv` (33 tests).
 
 ## Phase 1 — Data access and frozen measurement
 
@@ -41,12 +41,13 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
   - Evidence: `src/whisper_filler_distill/data/references.py` and pilot
     `data/processed/voxmm/pilot/references.jsonl` (1610 segments).
 - [x] Freeze the filler lexicon and scorer.
-  - Evidence: `configs/scorer.yaml`,
-    `src/whisper_filler_distill/eval/scorer.py`, unit tests.
+  - Evidence: schema-v2 `configs/scorer.yaml`, accepted decision D006,
+    `src/whisper_filler_distill/eval/`, and unit tests. Primary filler matching
+    is alignment-based; `er`/`erm` are canonicalized to `uh`/`um`.
 - [x] Prove the normalizer blind spot.
-  - Evidence: `tests/test_scorer_and_splits.py` shows Whisper-like
-    normalization deletes fillers while content WER can stay 0 and filler
-    recall falls.
+  - Evidence: `tests/test_scorer_and_splits.py` and
+    `tests/test_scorer_whisper_output.py` exercise the standard Whisper
+    normalizer on punctuated, cased output while filler recall remains separate.
 - [x] Audit filler BPE tokenization and normalized weight broadcasting.
   - Evidence: `data/processed/tokenization/whisper_small_en_filler_bpe.json`
     and `src/whisper_filler_distill/tokenize/weight_broadcast.py` with unit test.
@@ -61,8 +62,9 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
   `track-experiment`, `analyze-experiments`, `update-research-progress`, and
   `audit-reproducibility`.
   - Done so far: metric schema defined; playground dry-run metrics;
-    tracked rehearsal run `20261129T180714Z-B0-17f86534` completed;
+    scorer-v2 rehearsal run `20261202T095214Z-B0-a406411e` completed;
     `docs/research/REPORT_EVIDENCE.generated.md` regenerated.
+  - Superseded rehearsal: `20261129T180714Z-B0-17f86534` used scorer v1.
   - Still required: real Whisper AMI ASR pass (`--mode whisper`) once torch
     is installed. Dry-run metrics are schema rehearsal only.
   - Acceptance: one successful immutable ASR run record and one report-ready
@@ -129,6 +131,10 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
 
 ## Phase 6 — Delivery
 
+- [x] Generate an IEEE-style progress report draft from current evidence.
+  - Evidence: `docs/paper/IEEE_PROGRESS_REPORT.pdf` and editable
+    `docs/paper/IEEE_PROGRESS_REPORT.html`.
+  - Scope: data and measurement readiness only; no model-result claims.
 - [ ] Build the live audio-in teacher-versus-student demo.
 - [ ] Freeze report-quality result tables and error examples.
 - [ ] Complete the 15–20 page report.
@@ -148,5 +154,5 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
 - [ ] Update `docs/research/LITERATURE_LEDGER.md` when relevant work appears.
 - [x] Keep experiment records and report claims synchronized for the dry-run
   rehearsal.
-  - Evidence: `experiments/records/20261129T180714Z-B0-17f86534.json` and
+  - Evidence: `experiments/records/20261202T095214Z-B0-a406411e.json` and
     `docs/research/REPORT_EVIDENCE.generated.md`.

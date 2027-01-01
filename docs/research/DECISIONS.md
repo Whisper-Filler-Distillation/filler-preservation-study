@@ -68,7 +68,8 @@ choice changes. Supersede them with a new ID.
 ## D006 — Scorer v2: Whisper normalizer and canonical filler spellings
 
 - **Date:** 2026-11-30
-- **Status:** proposed (issue #1)
+- **Accepted:** 2026-12-02
+- **Status:** accepted
 - **Decision:** Content WER uses Whisper's `EnglishTextNormalizer`
   (`whisper-normalizer` package). Verbatim WER and filler metrics use the same
   normalizer with filler deletion and the `mhm -> hmm` spelling entry
@@ -84,11 +85,12 @@ choice changes. Supersede them with a new ID.
 - **Alternatives considered:** Keep the simplified normalizer and only strip
   punctuation; rejected because content WER would still differ from the
   standard Whisper evaluation.
-- **Open choices (defaults in `scorer.yaml`):** `erm`/`er` map to `um`/`uh`;
-  `filler_matching: count` (status quo) with `alignment` available.
-- **Consequences:** All scores produced with v1 are superseded. B0 and draft
-  numbers must use v2. `TODO.md` "Freeze the filler lexicon and scorer" stays
-  open until this decision is accepted.
+- **Resolved choices:** `erm`/`er` map to `um`/`uh` as dialectal spellings;
+  the Dev-only annotation inventory contains 240 `erm` and 117 `er` events.
+  Alignment-based matching is primary so a filler at the wrong position is
+  not credited; count matching remains available for diagnostics.
+- **Consequences:** The scorer is frozen at schema v2. All scores produced
+  with v1 are superseded; B0 and draft numbers must be regenerated with v2.
 - **Supersedes:** the scorer part of the Phase 1 freeze.
 
 ## Entry template

@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IEEE-Style Progress Report — Whisper Filler Fidelity</title>
+  <style>
+    @page {
+      size: Letter;
+      margin: 0.62in 0.66in 0.66in;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      color: #000;
+      background: #fff;
+    }
+
+    body {
+      margin: 0;
+      line-height: 1.12;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .title-block {
+      text-align: center;
+      margin: 0 0 0.14in;
+    }
+
+    h1 {
+      max-width: 7.15in;
+      margin: 0 auto 0.12in;
+      font-size: 20pt;
+      line-height: 1.08;
+      font-weight: 400;
+    }
+
+    .report-type {
+      margin: 0 0 0.11in;
+      font-size: 10pt;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .authors {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 5.9in;
+      margin: 0 auto;
+      gap: 0.25in;
+      font-size: 11pt;
+      line-height: 1.18;
+    }
+
+    .author small {
+      display: block;
+      margin-top: 0.02in;
+      font-size: 9pt;
+    }
+
+    .affiliation {
+      margin: 0.08in 0 0;
+      font-size: 9pt;
+      line-height: 1.15;
+    }
+
+    .date {
+      margin-top: 0.06in;
+      font-size: 9pt;
+    }
+
+    .repo {
+      margin: 0.035in 0 0;
+      font-size: 8.5pt;
+    }
+
+    .repo a {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    .front-matter {
+      margin: 0.12in 0 0.14in;
+      font-size: 9.2pt;
+      line-height: 1.12;
+    }
+
+    .front-matter p { margin: 0.04in 0; }
+
+    .label {
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .columns {
+      column-count: 2;
+      column-gap: 0.24in;
+      column-fill: auto;
+    }
+
+    h2 {
+      margin: 0.13in 0 0.055in;
+      font-size: 10pt;
+      font-weight: 400;
+      text-align: center;
+      text-transform: uppercase;
+      break-after: avoid;
+    }
+
+    h3 {
+      margin: 0.085in 0 0.035in;
+      font-size: 10pt;
+      font-style: italic;
+      font-weight: 400;
+      break-after: avoid;
+    }
+
+    p { margin: 0 0 0.062in; }
+
+    ul, ol {
+      margin: 0.035in 0 0.07in 0.18in;
+      padding-left: 0.12in;
+    }
+
+    li { margin-bottom: 0.025in; }
+
+    .first-letter::first-letter { font-size: 12pt; }
+
+    .figure,
+    .table-wrap,
+    .evidence-box {
+      break-inside: avoid;
+      margin: 0.09in 0 0.1in;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: 1fr 0.13in 1fr;
+      align-items: stretch;
+      gap: 0.025in;
+      margin: 0.05in 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.5pt;
+      line-height: 1.12;
+      text-align: center;
+    }
+
+    .box {
+      border: 0.6pt solid #000;
+      padding: 0.045in 0.025in;
+      background: #f5f5f5;
+    }
+
+    .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11pt;
+    }
+
+    .caption {
+      margin-top: 0.04in;
+      font-size: 8pt;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .caption strong { font-variant: small-caps; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.7pt;
+      line-height: 1.1;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.025in 0.028in;
+      vertical-align: top;
+      border-bottom: 0.4pt solid #777;
+    }
+
+    th {
+      border-top: 0.8pt solid #000;
+      border-bottom: 0.8pt solid #000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.2pt;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td { border-bottom: 0.8pt solid #000; }
+
+    .table-title {
+      margin-bottom: 0.035in;
+      text-align: center;
+      font-size: 8pt;
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .table-title strong { display: block; }
+
+    .metric {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .evidence-box {
+      border: 0.7pt solid #000;
+      padding: 0.055in 0.065in;
+      font-size: 8.3pt;
+      line-height: 1.12;
+      background: #fafafa;
+    }
+
+    .evidence-box strong {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+    }
+
+    .mono {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.9em;
+      overflow-wrap: anywhere;
+    }
+
+    .equation {
+      margin: 0.07in 0;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .status {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .done { color: #145a32; }
+    .pending { color: #7d3c00; }
+
+    .references {
+      font-size: 7.6pt;
+      line-height: 1.08;
+      text-align: left;
+    }
+
+    .references ol {
+      margin-left: 0.16in;
+      padding-left: 0.13in;
+    }
+
+    .references li {
+      margin-bottom: 0.035in;
+      padding-left: 0.015in;
+    }
+
+    .full-span {
+      column-span: all;
+      break-inside: avoid;
+    }
+
+    .footnote {
+      margin-top: 0.11in;
+      padding-top: 0.045in;
+      border-top: 0.5pt solid #555;
+      font-size: 7.2pt;
+      line-height: 1.12;
+      text-align: left;
+    }
+
+    .page-break {
+      break-before: page;
+      column-span: all;
+      height: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="title-block">
+    <h1>What Does Distillation Lose? Compression-Induced Filler Fidelity in Distilled Whisper Students</h1>
+    <p class="report-type">IEEE-Style Project Progress Report</p>
+    <div class="authors">
+      <div class="author">
+        Mehmet Tunahan Düzyol
+        <small>Student No. N26120249</small>
+      </div>
+      <div class="author">
+        Sina Bagherzadeh Khiavi
+        <small>Student No. N26120261</small>
+      </div>
+    </div>
+    <p class="affiliation">AIE640 — Artificial Intelligence Applications<br>
+      Hacettepe University, Institute of Informatics</p>
+    <p class="date">Progress snapshot: 2 December 2026</p>
+    <p class="repo">Repository:
+      <a href="https://github.com/Whisper-Filler-Distillation/filler-preservation-study">github.com/Whisper-Filler-Distillation/filler-preservation-study</a>
+    </p>
+  </header>
+
+  <section class="front-matter">
+    <p><span class="label">Abstract—</span>Standard word error rate can conceal the omission of hesitation fillers because Whisper’s English normalization removes forms such as <em>uh</em>, <em>um</em>, and <em>hmm</em> before scoring. This project studies whether Distil-Whisper-style decoder compression reduces lexical filler fidelity at matched content accuracy, whether normalized-WER filtering contributes sample-selection bias, and whether filler-aware filtering and filler-event-weighted distillation mitigate the loss. This progress report documents the data and measurement foundation completed before model training. The authorized VoxMM v1.0.0 drop has been inventoried, and all 247 development WAV files were decoded successfully, yielding 101.574 h of development audio. A deterministic video-level split contains 220 training and 27 validation videos while the 42-video official Test set remains locked. Content/verbatim reference generation, a schema-v2 filler scorer using the standard Whisper English normalizer and alignment-based filler matching, a Whisper BPE audit, and normalized whole-word weight broadcasting are implemented. An independent inventory of 12,643 AMI IHM test segments found lexical fillers in 2,544 segments (20.12%), but no ASR model was run on AMI. The experiment lifecycle was exercised with a completed scorer-v2 dry-run record, and the repository currently passes 33 tests and foundation validation. These results establish data and measurement readiness, not evidence about teacher or student accuracy. A real Whisper AMI baseline, teacher LoRA adaptation, student distillation, clustered uncertainty, and human evaluation remain pending.</p>
+    <p><span class="label">Index Terms—</span>automatic speech recognition, disfluency, filler words, knowledge distillation, progress report, reproducibility, Whisper, word error rate.</p>
+  </section>
+
+  <main class="columns">
+    <h2>I. Introduction</h2>
+    <p class="first-letter">Natural conversational speech contains lexical fillers that can be important in clinical assessment, language teaching, interaction analysis, and verbatim transcription. Yet a conventional aggregate WER may reward fluent-looking text even when the system removes spoken hesitations. Whisper’s English text normalization makes this problem concrete: selected filler forms are deleted before normalized content WER is computed [1]. Consequently, a hypothesis that removes every filler can match the normalized content of a verbatim reference.</p>
+    <p>Distil-Whisper compresses the decoder by training a student from teacher pseudo-labels and filtering pseudo-labels using normalized WER [2]. The same normalization that makes content scoring robust can therefore make the filter insensitive to filler disagreements. This motivates a controlled study of filler preservation across a LoRA-adapted Whisper teacher and matched 4- and 2-decoder-layer students.</p>
+    <p>The intended contribution is not the first filler evaluation of a compressed Whisper. Lin <em>et al.</em> evaluate filler tagging with a pruned/distilled Whisper Turbo variant [5], and prior studies cover disfluency-aware Whisper systems [6]–[10]. Instead, to our knowledge, the proposed contribution is the combination of (i) controlled teacher–student filler deltas, (ii) an audit of normalized-WER sample selection, and (iii) two pipeline interventions evaluated at matched content WER.</p>
+    <p>This report answers a narrower progress question: <em>Is the project ready to begin scientifically traceable model experiments?</em> The evidence supports a qualified yes for data and measurement readiness. It does not yet support any conclusion about compression-induced filler loss.</p>
+
+    <h2>II. Research Questions and Hypotheses</h2>
+    <p>The primary question is how much lexical filler fidelity is lost when a filler-preserving Whisper teacher is compressed into 4- and 2-layer decoder students at similar normalized content WER. Five pre-registered hypotheses structure the study:</p>
+    <ol>
+      <li><b>H1:</b> the 4-layer student has lower filler recall than its teacher at similar content WER;</li>
+      <li><b>H2:</b> normalized-WER filtering is insensitive to filler-only edits;</li>
+      <li><b>H3:</b> a dual content/filler-aware filter recovers filler recall after controlling for retained hours;</li>
+      <li><b>H4:</b> filler-event weighting improves recall but may increase insertions, so both must be reported; and</li>
+      <li><b>H5:</b> the 2-layer capacity stress test loses more filler fidelity than the best 4-layer recipe.</li>
+    </ol>
+    <p>All five remain hypotheses. The current unit tests prove a deterministic normalization property, but H2 must still be measured on the actual teacher-generated training pool with population statistics and clustered uncertainty.</p>
+
+    <h2>III. Related Work</h2>
+    <p>Whisper introduced a robust encoder–decoder ASR system trained at large scale [1]. Distil-Whisper retained the encoder and compressed the decoder through pseudo-labeling and knowledge distillation [2], extending sequence-level distillation ideas [7]. Ginjala <em>et al.</em> examine fairness effects under Whisper compression [3]. Kordt <em>et al.</em> identify cross-attention behavior associated with filler-marker emission [4], but their result should not be interpreted as proof that distillation removes “filler heads.”</p>
+    <p>VoxMM supplies richly annotated conversational speech across in-the-wild domains [14]. CrisperWhisper targets verbatim speech and accurate timestamps [8], while Amann <em>et al.</em>, Akinrintoyo <em>et al.</em>, and Romana <em>et al.</em> study disfluency handling or detection [6], [9], [10]. Lin <em>et al.</em> are the strongest novelty constraint because they explicitly evaluate hesitation tags on a compact Whisper variant [5].</p>
+    <p>The proposed interventions also have precedents. Token-weighted ASR objectives exist [11], selective distillation exists at the sample level [12], and uDistil-Whisper shows why filtering comparisons must control retained data quantity [17]. The filler-event weight is therefore treated as a targeted probe, not a new loss family.</p>
+
+    <h2>IV. Frozen Study Design</h2>
+    <h3>A. Teacher, Students, and Sequential Runs</h3>
+    <p>The teacher starts from <span class="mono">openai/whisper-small.en</span> and will be adapted to VoxMM training data with LoRA [13]. Adapters will be merged before student extraction. A validation filler-recall gate of 50% prevents distilling from a teacher that does not preserve the target events. CrisperWhisper is a fallback only after license review.</p>
+    <p>The primary student keeps the frozen teacher encoder and four maximally spaced decoder layers. The two-layer student uses the first and last decoder layers and is explicitly a capacity stress test. The paper-level Distil-Whisper objective is</p>
+    <p class="equation">L = 1.0 L<sub>PL</sub> + 0.8 L<sub>KL</sub>, &nbsp; T = 2,</p>
+    <p>where <i>L</i><sub>PL</sub> is pseudo-label cross entropy and <i>L</i><sub>KL</sub> is token-level KL divergence with temperature scaling.</p>
+
+    <div class="figure">
+      <div class="pipeline">
+        <div class="box">VoxMM Dev<br>220 train / 27 validation</div>
+        <div class="arrow">→</div>
+        <div class="box">Whisper-small.en<br>LoRA teacher + gate</div>
+        <div class="box">Teacher pseudo-labels<br>and optional cached logits</div>
+        <div class="arrow">→</div>
+        <div class="box">Normalized or dual<br>sample filter</div>
+        <div class="box">R1–R4<br>4-layer students</div>
+        <div class="arrow">→</div>
+        <div class="box">R5<br>2-layer stress test</div>
+        <div class="box">Locked VoxMM Test<br>one evaluation only</div>
+        <div class="arrow">←</div>
+        <div class="box">Freeze model, β,<br>thresholds, decoding</div>
+      </div>
+      <p class="caption"><strong>Fig. 1.</strong> Frozen experimental sequence. Official Test is reached only after validation freezes all choices.</p>
+    </div>
+
+    <p>R1 uses pseudo-label cross entropy and the normalized-WER filter. R2 adds KL on the exact retained R1 example IDs. R3 substitutes a dual content/filler-aware filter, and R4 adds whole-word filler-event weighting with β selected from {1, 2, 4}. R5 applies the best validated recipe to the two-layer stress test. B1, B2, and B3 isolate direct human-reference training, standard distillation, and removal of the WER filter.</p>
+
+    <h3>B. Evaluation Protocol</h3>
+    <p>The frozen scorer reports normalized content WER, verbatim lexical WER, filler precision/recall/F1, filler insertions/deletions/substitutions, and teacher–student paired deltas. Whisper normalization is restricted to content WER. VoxMM uncertainty will use video-level paired cluster bootstrap; AMI will use meeting-level clustering. Human ratings will keep speech faithfulness—including fillers—separate from readability and intended meaning.</p>
+
+    <h2>V. Data Readiness</h2>
+    <h3>A. VoxMM Inventory and Test Lock</h3>
+    <p>The authorized VoxMM v1.0.0 drop includes metadata, WAV audio, face tracks, official split lists, and the interjection vocabulary. The WAV archive contains 289 files, corresponding to 247 development and 42 official Test videos. Archive hashes are recorded locally. The source audio is 16-kHz mono, 16-bit PCM.</p>
+    <p>The controlled full audit requested only development IDs. All 247 development WAVs decoded successfully; the failed list is empty, the usable-video rate is 1.0, and decoded duration totals 101.574 h. Test IDs were counted and checked for archive presence only. Their transcripts and evaluation outputs were not inspected.</p>
+
+    <div class="table-wrap">
+      <div class="table-title"><strong>Table I</strong>VoxMM Data and Split Readiness</div>
+      <table>
+        <thead>
+          <tr><th>Item</th><th>Measured Value</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>WAV / metadata files</td><td class="metric">289 / 289</td><td><span class="status done">Recorded</span></td></tr>
+          <tr><td>Development / Test videos</td><td class="metric">247 / 42</td><td><span class="status done">No overlap</span></td></tr>
+          <tr><td>Audited Dev WAVs</td><td class="metric">247 / 247</td><td><span class="status done">Usable</span></td></tr>
+          <tr><td>Decoded Dev duration</td><td class="metric">101.574 h</td><td><span class="status done">Measured</span></td></tr>
+          <tr><td>Train / validation split</td><td class="metric">220 / 27 videos</td><td><span class="status done">Frozen</span></td></tr>
+          <tr><td>Official Test</td><td class="metric">42 IDs</td><td><span class="status pending">Locked</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. Labels and Reference Views</h3>
+    <p>VoxMM uses braces for interjections, angle brackets for disfluent material, and paired written/spoken forms for numbers. The implementation strips annotation delimiters while keeping spoken lexical material; it does not add custom Whisper vocabulary tags. Two references are generated from each retained segment: a verbatim reference that preserves spoken fillers and a content reference for normalized lexical scoring.</p>
+    <p>The full VoxMM interjection list is broader than the study’s filler lexicon. Conversational items such as <em>yeah</em> and <em>wow</em> remain available for corpus exploration but do not silently enter the primary filler metric. The frozen scorer explicitly lists canonical forms and accepted surface variants.</p>
+
+    <h3>C. Development Split and Exploratory Browser</h3>
+    <p>A seed-640 deterministic split assigns 220 development videos to training and 27 to validation, with video as the indivisible unit. Tests reject utterance-level splitting and verify no overlap. A local interactive browser embeds 62 development-only utterances across 12 domains—38 with interjection markup and 24 clean comparisons. It is an annotation and drafting aid, not evaluation evidence.</p>
+
+    <h3>D. AMI Transcript Inventory</h3>
+    <p>AMI IHM Test is available locally as four Parquet shards. A transcript-only inventory—not an ASR run—processed 12,643 segments from 16 meetings and 16 speakers. Of 93,551 words, the lexicon matcher found 3,560 filler tokens across 2,544 segments, corresponding to a filler-bearing segment rate of 20.12%. The distribution is dominated by <em>uh</em> and <em>um</em>.</p>
+
+    <div class="table-wrap">
+      <div class="table-title"><strong>Table II</strong>AMI IHM Test Lexical Filler Inventory (No ASR)</div>
+      <table>
+        <thead>
+          <tr><th>Measure</th><th>Value</th><th>Interpretation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Segments / meetings</td><td class="metric">12,643 / 16</td><td>Transcript rows grouped by meeting</td></tr>
+          <tr><td>Total words</td><td class="metric">93,551</td><td>Reference transcript inventory</td></tr>
+          <tr><td>Filler-bearing segments</td><td class="metric">2,544 (20.12%)</td><td>Lexicon match, not ASR accuracy</td></tr>
+          <tr><td><em>uh</em> / <em>um</em></td><td class="metric">1,778 / 1,291</td><td>Most frequent surface forms</td></tr>
+          <tr><td><em>mm</em> / <em>hmm</em> / <em>er</em></td><td class="metric">335 / 155 / 1</td><td>Remaining observed forms</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>VI. Measurement and Reproducibility Stack</h2>
+    <h3>A. Frozen Scorer and Normalizer Blind Spot</h3>
+    <p>The schema-v2 scorer uses Whisper’s standard <span class="mono">EnglishTextNormalizer</span> for content WER and a filler-preserving variant for verbatim scoring. Config-driven spelling canonicalization maps forms such as <em>umm</em> to <em>um</em> and the Dev-observed dialectal forms <em>er</em>/<em>erm</em> to <em>uh</em>/<em>um</em>. Alignment-based matching is primary so that a filler emitted at the wrong position is not credited. A deterministic test uses the spoken reference “I uh need um help hmm now” and the hypothesis “I need help now.” Content normalization maps both to “i need help now,” producing content WER 0.0, while the filler scorer records recall 0.0 and three deletions. This is a unit-level demonstration of metric blindness, not evidence that a trained model behaves this way.</p>
+    <p>Regression tests cover cased and punctuated Whisper-style output, hyphenated forms, number and contraction normalization, corpus micro-aggregation, undefined 0/0 metrics, and alignment behavior. Reference-generation tests also verify that annotation delimiters are stripped while spoken forms survive in the verbatim view.</p>
+
+    <h3>B. Whisper BPE Audit and Weight Broadcast</h3>
+    <p>The tokenizer audit covers ten accepted surface forms under <span class="mono">openai/whisper-small.en</span>. Tokenization is context-sensitive: ordinary leading-space forms such as <em>er</em>, <em>mm</em>, <em>uh</em>, and <em>um</em> are single pieces, whereas forms such as <em>erm</em>, <em>hmm</em>, <em>mhm</em>, <em>mmm</em>, <em>uhh</em>, and <em>umm</em> can span two pieces. A word-level event weight is divided uniformly over its pieces so that a multi-piece filler does not receive a larger total weight merely because of tokenization.</p>
+
+    <div class="table-wrap">
+      <div class="table-title"><strong>Table III</strong>Leading-Space Filler BPE Audit</div>
+      <table>
+        <thead>
+          <tr><th>Pieces</th><th>Surface Forms</th><th>Per-Piece Share</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="metric">1</td><td>er, mm, uh, um</td><td class="metric">1.0 × event weight</td></tr>
+          <tr><td class="metric">2</td><td>erm, hmm, mhm, mmm, uhh, umm</td><td class="metric">0.5 × event weight</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>C. Experiment Lifecycle and Evidence Traceability</h3>
+    <p>The local-first tracker records configuration and dataset hashes, command, seed, source revision, worktree state, hardware snapshot, numeric metric-source hash, and immutable run status. A completed scorer-v2 rehearsal, <span class="mono">20261202T095214Z-B0-a406411e</span>, exercised the start–finish lifecycle with seed 640, alignment-based matching, and the downloaded AMI manifest. Its notes explicitly state that it is schema rehearsal, not a model result. The earlier scorer-v1 rehearsal remains immutable but is superseded for drafting.</p>
+    <p>The rehearsal exposed a useful interface failure: a human-readable JSON containing timestamps could not be accepted by the numeric-only metric loader. The playground now emits separate human-report and tracking files. This is recorded as an engineering lesson rather than hidden or reclassified as a scientific failure.</p>
+
+    <div class="evidence-box">
+      <strong>Traceability snapshot</strong><br>
+      Run: <span class="mono">20261202T095214Z-B0-a406411e</span><br>
+      Config SHA-256 prefix: <span class="mono">d3ea4bdb574a</span><br>
+      AMI manifest SHA-256 prefix: <span class="mono">3ddddf472ca7</span><br>
+      Metrics-source SHA-256 prefix: <span class="mono">6241a9c5ae74</span><br>
+      Interpretation: lifecycle and schema rehearsal only.
+    </div>
+
+    <h3>D. Verification State</h3>
+    <p>At report generation, all 33 automated tests pass. Foundation validation reports nine experiment configurations, four portable research skills, the recorded Dev audio audit, and official Test locked. These checks cover project invariants, tracker transitions, scorer behavior, split integrity, references, and token-weight broadcasting; they are not substitutes for model evaluation.</p>
+
+    <div class="table-wrap">
+      <div class="table-title"><strong>Table IV</strong>Implementation Progress and Evidence Boundary</div>
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Status</th><th>Claim Supported</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>VoxMM Dev audio audit</td><td><span class="status done">Complete</span></td><td>247/247 files usable</td></tr>
+          <tr><td>Video split + references</td><td><span class="status done">Complete</span></td><td>Leakage-aware data preparation</td></tr>
+          <tr><td>Scorer + blind-spot tests</td><td><span class="status done">Complete</span></td><td>Measurement implementation works on tests</td></tr>
+          <tr><td>BPE + weight broadcast</td><td><span class="status done">Complete</span></td><td>Tokenization mechanism implemented</td></tr>
+          <tr><td>AMI transcript inventory</td><td><span class="status done">Complete</span></td><td>Corpus characterization only</td></tr>
+          <tr><td>Real AMI Whisper baseline</td><td><span class="status pending">Pending</span></td><td>No ASR baseline claim</td></tr>
+          <tr><td>Teacher and students</td><td><span class="status pending">Pending</span></td><td>No H1–H5 result</td></tr>
+          <tr><td>Official Test evaluation</td><td><span class="status pending">Locked</span></td><td>No held-out model result</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>VII. Failures, Constraints, and Validity</h2>
+    <p><b>Compute.</b> The current workstation exposes no NVIDIA toolchain, and the project environment lacks PyTorch and Transformers. Whisper mode therefore aborts cleanly. The first model-bearing AMI run and the 200-step memory/throughput pilot must execute on a GPU host.</p>
+    <p><b>Network.</b> A Hugging Face dry-run encountered a proxy denial. This does not imply missing AMI data because the four IHM Test shards are already present locally. Re-download is unnecessary for the current inventory.</p>
+    <p><b>Evidence maturity.</b> The completed B0 record is synthetic schema rehearsal. Its numeric outputs must never be shown as model performance. No trained teacher, pseudo-label pool, student, bootstrap interval, or human rating exists yet.</p>
+    <p><b>External validity.</b> VoxMM’s in-the-wild domains improve diversity, but possible overlap between Whisper pretraining and source videos cannot be ruled out. AMI provides a secondary meeting-domain check, not a replacement for the frozen VoxMM protocol.</p>
+    <p><b>Construct validity.</b> The primary metric targets lexical hesitation fillers, not all interjections or every disfluency category. Content accuracy and faithfulness answer different questions and must remain separate.</p>
+    <p><b>Selection and statistical validity.</b> Filter comparisons will report retained hours, sample counts, domain mix, and filler prevalence. Materially different populations will be hour-matched. Uncertainty will cluster by source video or meeting, never by segment.</p>
+
+    <h2>VIII. Immediate Work Plan</h2>
+    <p>The dependency-ready sequence is:</p>
+    <ol>
+      <li>install and pin the speech stack on a suitable host, then run a two-segment Whisper AMI smoke baseline through the immutable tracker;</li>
+      <li>pin model revisions, the Distil-Whisper commit, environment, and seeds;</li>
+      <li>implement 4- and 2-layer student initialization and run a 200-step memory/throughput pilot;</li>
+      <li>adapt the teacher with LoRA, merge adapters, and apply the 50% validation filler-recall gate;</li>
+      <li>cache pseudo-labels and, if feasible, logits; then perform the H2 filter audit on the actual pool;</li>
+      <li>run R1–R5 and B1/B3 sequentially under the frozen matching rules;</li>
+      <li>freeze all choices on validation, evaluate official Test once, and produce clustered intervals, breakdowns, efficiency measures, and blind human ratings.</li>
+    </ol>
+    <p>The next progress checkpoint should contain at least one real model-bearing baseline and a pinned compute profile. The final report must replace readiness tables with validation and held-out comparisons while retaining this evidence trail.</p>
+
+    <h2>IX. Conclusion</h2>
+    <p>This project has moved from proposal to a verified data and measurement foundation. VoxMM Dev audio is fully usable, leakage-aware splitting and dual references are implemented, the schema-v2 filler scorer exposes the normalizer blind spot without conflating punctuation or spelling variants, the BPE audit supports normalized word-event weighting, and AMI contains enough lexical filler material for a secondary check. The local experiment lifecycle and failure-preserving logs are functioning, with 33 tests and foundation validation passing.</p>
+    <p>The scientifically important work remains ahead. There is no real AMI Whisper baseline, adapted teacher, distilled student, official Test result, uncertainty estimate, or human judgment result. The correct current verdict is therefore <em>ready for a progress report and model experimentation as data/measurement readiness</em>, not ready for conclusions about distillation.</p>
+
+    <section class="references">
+      <h2>References</h2>
+      <ol>
+        <li>A. Radford, J. W. Kim, T. Xu, G. Brockman, C. McLeavey, and I. Sutskever, “Robust speech recognition via large-scale weak supervision,” in <i>Proc. ICML</i>, 2023, pp. 28492–28518.</li>
+        <li>S. Gandhi, P. von Platen, and A. M. Rush, “Distil-Whisper: Robust knowledge distillation via large-scale pseudo labelling,” <i>arXiv:2311.00430</i>, 2023.</li>
+        <li>S. Ginjala, E. Fosler-Lussier, C. W. Myers, and S. Parthasarathy, “Temporal taxation compounds under post-training compression of Whisper models,” in <i>Proc. IMPACT-SPEECH Workshop</i>, 2026, pp. 81–94.</li>
+        <li>H.-L. Kordt, T. Pekarek Rosin, J. H. Lee, and S. Wermter, “Learning to hear hesitation: Continual learning for disfluency-aware ASR,” in <i>Proc. Interspeech</i>, 2026, pp. 5129–5133.</li>
+        <li>J.-K. Lin, H.-C. Lu, C.-C. Wang, H.-Y. Lin, and B. Chen, “Acoustically precise hesitation tagging is essential for end-to-end verbatim transcription systems,” in <i>Proc. SLaTE</i>, 2025, pp. 163–166.</li>
+        <li>R. Amann, Z. Li, B. Bruno, and J. Niehues, “Augmenting automatic speech recognition models with disfluency detection,” in <i>Proc. IEEE SLT</i>, 2024, pp. 224–231.</li>
+        <li>Y. Kim and A. M. Rush, “Sequence-level knowledge distillation,” in <i>Proc. EMNLP</i>, 2016, pp. 1317–1327.</li>
+        <li>M. Zusag, L. Wagner, and B. Thallinger, “CrisperWhisper: Accurate timestamps on verbatim speech transcriptions,” in <i>Proc. Interspeech</i>, 2024, pp. 1265–1269.</li>
+        <li>E. Akinrintoyo, N. Abdelhalim, and N. Salomons, “WhisperD: Dementia speech recognition and filler word detection with Whisper,” in <i>Proc. Interspeech</i>, 2025, pp. 1413–1417.</li>
+        <li>A. Romana, K. Koishida, and E. Mower Provost, “Automatic disfluency detection from untranscribed speech,” <i>IEEE/ACM Trans. Audio, Speech, Lang. Process.</i>, vol. 32, pp. 4727–4740, 2024.</li>
+        <li>G. Keren, W. Zhou, and O. Kalinli, “Token-weighted RNN-T for learning from flawed data,” in <i>Proc. IEEE SLT</i>, 2024.</li>
+        <li>F. Wang, J. Yan, F. Meng, and J. Zhou, “Selective knowledge distillation for neural machine translation,” in <i>Proc. ACL</i>, 2021, pp. 6456–6466.</li>
+        <li>E. J. Hu <i>et al.</i>, “LoRA: Low-rank adaptation of large language models,” in <i>Proc. ICLR</i>, 2022.</li>
+        <li>D. Kwak <i>et al.</i>, “VoxMM: Rich transcription of conversations in the wild,” in <i>Proc. ICASSP</i>, 2024, pp. 12551–12555.</li>
+        <li>A. Waheed, K. Kadaoui, and M. Abdul-Mageed, “To distill or not to distill? On the robustness of robust knowledge distillation,” in <i>Proc. ACL</i>, 2024, pp. 12603–12621.</li>
+        <li>A. Waheed, K. Kadaoui, B. Raj, and M. Abdul-Mageed, “uDistil-Whisper: Label-free data filtering for knowledge distillation in low-data regimes,” in <i>Proc. NAACL</i>, 2025.</li>
+      </ol>
+    </section>
+
+    <div class="footnote full-span">
+      <b>Local evidence basis.</b> This progress report was generated from the repository’s frozen guideline, task tracker, data inventories, scorer configuration, tests, immutable experiment record, and research logs. Key evidence paths include <span class="mono">data/processed/voxmm/full_audit/data_audit.json</span>, <span class="mono">data/processed/voxmm/splits/train_validation_by_video.json</span>, <span class="mono">data/processed/ami/ihm_test_filler_inventory.json</span>, <span class="mono">data/processed/tokenization/whisper_small_en_filler_bpe.json</span>, and <span class="mono">experiments/records/20261202T095214Z-B0-a406411e.json</span>. Raw data and source media are not redistributed.
+    </div>
+  </main>
+</body>
+</html>

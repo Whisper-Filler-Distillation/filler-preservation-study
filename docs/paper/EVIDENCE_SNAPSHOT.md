@@ -29,10 +29,14 @@ promote dry-run metrics as model findings.
   (`data/processed/voxmm/pilot/references.jsonl`)
 
 ### Measurement stack
-- Scorer config: `configs/scorer.yaml`
+- Scorer config: schema v2 `configs/scorer.yaml`
 - Scorer/normalizer code: `src/whisper_filler_distill/eval/`
-- Blind-spot tests: `tests/test_scorer_and_splits.py`
-- Foundation validation + pytest currently expected green
+- Normalization/matching decision: accepted D006 in
+  `docs/research/DECISIONS.md`
+- Primary filler matching: alignment; `er`/`erm` canonicalized to `uh`/`um`
+- Blind-spot and Whisper-output tests: `tests/test_scorer_and_splits.py`,
+  `tests/test_scorer_whisper_output.py`
+- Foundation validation green; 33 tests passing
 
 ### Interactive exploration
 - Dev-only sample browser: `project-introduction.html#dataset`
@@ -40,11 +44,12 @@ promote dry-run metrics as model findings.
 - Embedded sample: 62 Dev utterances (38 filler / 24 clean)
 
 ### Experiment tracking rehearsal
-- Completed rehearsal run ID: `20261129T180714Z-B0-17f86534`
+- Completed scorer-v2 rehearsal run ID: `20261202T095214Z-B0-a406411e`
 - Status: `completed`
-- Notes: `Dry-run scorer/schema rehearsal; not a model result`
+- Notes: scorer-v2 schema rehearsal with alignment matching; not a model result
 - Metrics source: `artifacts/playground/ami_baseline/metrics.dry_run.tracking.json`
 - Interpretation: schema/scorer rehearsal only — **not** a Whisper AMI model result
+- Superseded provenance: `20261129T180714Z-B0-17f86534` used scorer v1
 - Generated index: `docs/research/REPORT_EVIDENCE.generated.md`
 
 ### Website / collaboration

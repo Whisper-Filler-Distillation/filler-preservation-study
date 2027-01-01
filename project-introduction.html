@@ -868,15 +868,15 @@
           <div class="stat"><strong>247/247</strong><span>Dev WAVs usable in the full local audit</span></div>
           <div class="stat"><strong>101.6 h</strong><span>decoded Dev audio duration</span></div>
           <div class="stat"><strong>220 / 27</strong><span>video-level train / validation split</span></div>
-          <div class="stat"><strong>15</strong><span>passing foundation tests</span></div>
+          <div class="stat"><strong>33</strong><span>passing foundation tests</span></div>
           <div class="stat"><strong>12,643</strong><span>AMI IHM test rows inventoried</span></div>
           <div class="stat"><strong>~20.1%</strong><span>AMI segments with lexicon fillers</span></div>
         </div>
 
         <ul class="checklist">
           <li>VoxMM inventory, labeling scheme, Dev sample browser, and Test-lock notes.</li>
-          <li>Frozen filler scorer, normalizer blind-spot tests, and Whisper BPE weight-broadcast audit.</li>
-          <li>Playground dry-run plus tracked rehearsal run <code>20261129T180714Z-B0-17f86534</code>.</li>
+          <li>Schema-v2 scorer with the standard Whisper normalizer, alignment-based filler matching, and Whisper BPE weight broadcasting.</li>
+          <li>Scorer-v2 playground dry-run plus tracked rehearsal <code>20261202T095214Z-B0-a406411e</code>; the earlier scorer-v1 rehearsal is superseded.</li>
           <li>Failure notes for Hub proxy denial and metrics-file finish mismatch.</li>
           <li>Drafting pack: evidence snapshot and progress-report outline under <code>docs/paper/</code>.</li>
         </ul>
@@ -1268,7 +1268,7 @@
         <p class="lead">We already inventoried AMI IHM test transcripts for filler prevalence and rehearsed the tracking pipeline with a dry-run. A real Whisper AMI ASR baseline still needs PyTorch.</p>
 
         <div class="simple-answer">
-          <strong>Already evidenced:</strong> 12,643 AMI IHM test rows; about 20.1% contain lexicon fillers; playground dry-run completed; tracked rehearsal run <code>20261129T180714Z-B0-17f86534</code> exists and is labeled as schema rehearsal only.
+          <strong>Already evidenced:</strong> 12,643 AMI IHM test rows; about 20.1% contain lexicon fillers; scorer-v2 playground dry-run completed; tracked rehearsal <code>20261202T095214Z-B0-a406411e</code> exists and is labeled as schema rehearsal only.
         </div>
 
         <div class="cards">
@@ -1300,11 +1300,11 @@
         <h2>The first milestone is complete enough to draft</h2>
         <p>The pre-training measurement foundation is now evidenced locally:</p>
         <ol>
-          <li>Python environment checks and 15 passing tests.</li>
+          <li>Python environment checks and 33 passing tests.</li>
           <li>VoxMM Dev usable-audio audit at 247/247.</li>
           <li>Video-level train/validation splitting with no utterance-level splits.</li>
           <li>Content and verbatim reference generation.</li>
-          <li>Frozen filler lexicon/scorer and normalizer blind-spot tests.</li>
+          <li>Frozen schema-v2 filler scorer, official normalizer regression tests, and alignment-based matching.</li>
           <li>Whisper filler BPE inventory with weight broadcasting.</li>
           <li>AMI transcript filler inventory and tracking rehearsal.</li>
         </ol>
