@@ -71,6 +71,18 @@ R4 takes `--filler-beta 2` or `4`, R5 takes `--recipe` with the validation-best
 4-layer run. An interrupted student run
 restarts from step 0.
 
+## 7. AMI check and decoding control
+
+```bash
+pip install pyarrow
+python scripts/00_download_ami.py --download
+python scripts/01c_build_ami_manifest.py
+python scripts/06_eval.py --model <model> --output-dir <out> \
+  --manifest data/processed/ami/ihm_test.jsonl --audio-dir data/processed/ami/wav
+python scripts/06_eval.py --model <model> --output-dir <out> --num-beams 5
+python scripts/06_eval.py --model <model> --output-dir <out> --prompt "Um, ..."
+```
+
 ## Smoke test on CPU (no GPU, a few rows)
 
 ```bash

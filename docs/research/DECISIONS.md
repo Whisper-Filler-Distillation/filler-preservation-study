@@ -158,3 +158,32 @@ choice changes. Supersede them with a new ID.
   R4 results were not. One seed per new run, so small differences are not
   conclusive. AMI and beam search stay dropped unless the team decides otherwise.
 - **Supersedes:** the run set of D007; its filters stay.
+
+## D009 — Alignment in the R3 filter, AMI check and decoding control
+
+- **Date:** 2027-01-01
+- **Status:** proposed (M. Tunahan Düzyol agrees; Sina Bagherzadeh Khiavi pending)
+- **Decision:**
+  - All results use `filler_matching: alignment` (D006); count is reported next to
+    it. Earlier outputs are rescored from their saved hypotheses.
+  - The R3 filter also uses alignment. R3 (seeds 640-642) and R4 (`beta` 2 and 4)
+    are trained again on the new pool. R1, R2, B1 and B3 do not use filler errors,
+    so they stay.
+  - R3 with the alignment filter is the R3 of the primary comparison R2 -> R3,
+    whatever its result. The count-filter R3 is reported next to it.
+  - The D008 selection rule is unchanged and uses alignment scores.
+  - AMI IHM test, greedy, seed 640: zero-shot, B0, R1, R2, R3 and the selected R4
+    and R5. Same duration limits as VoxMM, meeting-level bootstrap.
+  - Decoding control on VoxMM validation, seed 640: B0, R2 and R3 with beam 5, and
+    with the greedy prompt "Um, I was, uh, thinking, hmm, that it is, um, fine."
+  - AMI and the decoding control are reported only if they finish before the
+    deadline; otherwise they are listed as limitations.
+- **Reason:** One matching rule for the filter and the metrics. The count filter
+  kept 61,998 segments; 24 of them fail under alignment.
+- **Alternatives considered:** Keep the count filter for R3 and disclose it.
+- **Consequences:** The pools differ by 0.04%, so a difference between the two R3
+  versions is mostly training noise. The official Test had already run for 14
+  models, including the count-filter R3, on 2026-12-31. This decision follows from
+  D006 and uses no Test score; the report must state the order of events. Test then
+  covers 20 models: those 14, three new R3, B3 and the selected R4 and R5.
+- **Supersedes:** the run set of D007 and D008 where they drop AMI and beam search.

@@ -120,3 +120,49 @@ def test_label_ids_drop_decoder_start():
 
     assert label_ids(Tok(), "x", decoder_start_id=1, max_tokens=10) == [7, 8, 9, 2]
     assert label_ids(Tok(), "x", decoder_start_id=1, max_tokens=2) == [7, 8]
+
+
+def test_ami_manifest_keeps_each_clip(tmp_path):
+    import importlib.util
+    import io
+    from pathlib import Path
+
+    import numpy as np
+    import pytest
+    import soundfile as sf
+
+    from whisper_filler_distill.data.manifest import load_segment_audio, read_jsonl
+
+    pa = pytest.importorskip("pyarrow")
+    pq = pytest.importorskip("pyarrow.parquet")
+    script = Path(__file__).parents[1] / "scripts" / "01c_build_ami_manifest.py"
+    spec = importlib.util.spec_from_file_location("ami_manifest", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    def clip(value, samples):
+        buffer = io.BytesIO()
+        audio = np.full(samples, value, "float32")  # AMI clips are float WAVs
+        sf.write(buffer, audio, 16000, format="WAV", subtype="FLOAT")
+        return {"bytes": buffer.getvalue(), "path": None}
+
+    rows = [  # the 0.1 s clip and the empty text are dropped
+        ("m1", "a", "UM YES", clip(0.125, 16001)),
+        ("m2", "b", "NO", clip(0.25, 8000)),
+        ("m1", "c", "SHORT", clip(0.5, 1600)),
+        ("m1", "d", "MM-HMM", clip(-0.125, 12345)),
+        ("m1", "e", " ", clip(0.75, 16000)),
+    ]
+    names = ("meeting_id", "audio_id", "text", "audio")
+    shard = tmp_path / "test-0.parquet"
+    pq.write_table(
+        pa.table([list(c) for c in zip(*rows, strict=True)], names=names), shard
+    )
+    summary = module.build([shard], tmp_path, 0.5, 30.0)
+    assert (summary["segments_all"], summary["segments"]) == (5, 3)
+    want = {"a": (0.125, 16001), "b": (0.25, 8000), "d": (-0.125, 12345)}
+    for row in read_jsonl(tmp_path / "ihm_test.jsonl"):
+        audio = load_segment_audio(tmp_path / "wav", row)
+        value, samples = want.pop(row["id"])
+        assert len(audio) == samples and set(audio) == {value}
+    assert not want

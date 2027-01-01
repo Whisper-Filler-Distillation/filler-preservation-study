@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Greedy-decode a manifest and score it with the frozen scorer.
+"""Decode a manifest (greedy by default) and score it with the frozen scorer.
 
 Zero-shot (B0-pre):  --model openai/whisper-small.en
 Teacher gate (B0):   --model artifacts/runs/<id>/merged --gate-recall 0.5
+Decoding control:    --num-beams 5, or --prompt "Um, uh, ..."
 Writes hypotheses.jsonl and metrics.json under --output-dir.
 Video-level bootstrap intervals: scripts/06b_compare_runs.py.
 """
@@ -31,6 +32,8 @@ def main() -> int:
     parser.add_argument("--audio-dir", type=Path, default=PROCESSED / "wav")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--num-beams", type=int, default=1)
+    parser.add_argument("--prompt", help="initial prompt (decoding control)")
     parser.add_argument("--limit", type=int)
     parser.add_argument(
         "--gate-recall", type=float, help="report pass/fail against this recall"
@@ -44,7 +47,13 @@ def main() -> int:
     results = []
     with (args.output_dir / "hypotheses.jsonl").open("w", encoding="utf-8") as out:
         for batch in greedy_decode(
-            model, processor, rows, args.audio_dir, args.batch_size
+            model,
+            processor,
+            rows,
+            args.audio_dir,
+            args.batch_size,
+            num_beams=args.num_beams,
+            prompt=args.prompt,
         ):
             for row, hyp in batch:
                 result = score_transcripts(row["verbatim_ref"], hyp, config=config)
@@ -67,7 +76,10 @@ def main() -> int:
     metrics = {
         "model": args.model,
         "manifest": str(args.manifest),
-        "decoding": "greedy, no prompt",
+        "decoding": (
+            ("greedy" if args.num_beams == 1 else f"beam {args.num_beams}")
+            + (f", prompt: {args.prompt}" if args.prompt else ", no prompt")
+        ),
         "scorer_config": str(SCORER_CONFIG),
         "scorer_schema_version": config.schema_version,
         "filler_matching": config.filler_matching,

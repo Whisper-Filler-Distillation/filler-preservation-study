@@ -1,4 +1,4 @@
-"""Greedy decoding shared by evaluation and pseudo-label caching."""
+"""Decoding shared by evaluation and pseudo-label caching."""
 
 from __future__ import annotations
 
@@ -21,11 +21,27 @@ def load_whisper(name: str):
 
 
 def greedy_decode(
-    model, processor, rows: list[dict], audio_dir: Path, batch_size: int
+    model,
+    processor,
+    rows: list[dict],
+    audio_dir: Path,
+    batch_size: int,
+    *,
+    num_beams: int = 1,
+    prompt: str | None = None,
 ) -> Iterator[list[tuple[dict, str]]]:
-    """Yield one list of (row, transcript) per batch, without any prompt."""
+    """Yield one list of (row, transcript) per batch.
+
+    The defaults are greedy without a prompt; the other settings are only for the
+    decoding control.
+    """
     import torch
 
+    options = {"num_beams": num_beams, "do_sample": False, "max_new_tokens": 440}
+    if prompt:
+        ids = processor.get_prompt_ids(prompt, return_tensors="pt")
+        options["prompt_ids"] = ids.to(model.device)
+        options["max_new_tokens"] -= len(ids)  # prompt and output share 448 positions
     for i in range(0, len(rows), batch_size):
         chunk = rows[i : i + batch_size]
         audio = [load_segment_audio(audio_dir, r) for r in chunk]
@@ -33,8 +49,6 @@ def greedy_decode(
             audio, sampling_rate=16000, return_tensors="pt"
         ).input_features.to(model.device, model.dtype)
         with torch.no_grad():
-            ids = model.generate(
-                features, num_beams=1, do_sample=False, max_new_tokens=440
-            )
+            ids = model.generate(features, **options)
         hyps = processor.batch_decode(ids, skip_special_tokens=True)
         yield [(r, h.strip()) for r, h in zip(chunk, hyps, strict=True)]
