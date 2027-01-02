@@ -7,6 +7,28 @@ output alone.
 
 Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
 
+## Remaining before the deadline (6 January 2027, 23:59)
+
+Needs both team members:
+
+- [ ] Each rates the same 24 clips without seeing the other's scores
+      (`notebooks/06_human_rating.ipynb`), then run its last section for kappa.
+- [ ] Confirm D007-D009 in writing (issue #4); then set them to accepted.
+- [ ] Confirm that the Test scores printed on 2026-12-31 influenced no later choice.
+- [ ] Record the presentation video with the live demo (`presentation.mp4`).
+
+Can be done by one person:
+
+- [ ] Add the JSON run records of the Colab runs to `experiments/records/`.
+      Phase 2-5 boxes stay open until these records are linked; the scores are in
+      `docs/research/RESULTS.md`.
+- [ ] Finish the report: human ratings, course-concept background, checks of the
+      literature claims, 15-20 pages (now 9).
+- [ ] Run the reproducibility audit once the records are in.
+- [ ] Test the demo with a real microphone.
+- [ ] Build and submit the zip: `paper.pdf`, `code/`, `slides.pdf`,
+      `presentation.mp4`, at most 200 MB, no VoxMM data and no model weights.
+
 ## Phase 0 — Foundation
 
 - [x] Create data acquisition scripts.
@@ -137,12 +159,16 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
     `docs/paper/IEEE_PROGRESS_REPORT.html`.
   - Scope: data and measurement readiness only; no model-result claims.
 - [x] Build the live audio-in teacher-versus-student demo.
-  - Evidence: `scripts/08_demo.py`; tried with public Whisper models on CPU.
+  - Evidence: `scripts/08_demo.py`, run on CPU with the trained teacher and R3 student
+    (seed 640). On five AMI clips both transcripts match the stored Colab outputs.
+  - Not yet tested: microphone input.
 - [ ] Freeze report-quality result tables and error examples.
 - [ ] Complete the 15–20 page report.
 - [ ] Complete the 15-minute presentation and Q&A notes.
 - [ ] Run the reproducibility audit skill.
-- [ ] Verify a clean setup from the documented instructions.
+- [x] Verify a clean setup from the documented instructions.
+  - Evidence: on 2027-01-02 a fresh clone with `requirements.lock` passed
+    `scripts/validate_foundation.py` and `pytest` on Windows, Python 3.11.
 - [ ] Publish permitted code, manifests, scorer, configs, and rating rubric.
 
 ## Recurring work
