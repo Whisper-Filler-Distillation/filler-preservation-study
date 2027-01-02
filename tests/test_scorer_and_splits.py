@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import json
+import importlib.util
 from pathlib import Path
 
 import pytest
@@ -12,7 +12,10 @@ from whisper_filler_distill.data.splits import (
     refuse_utterance_level_split,
     stratified_video_split,
 )
-from whisper_filler_distill.eval.normalizer import whisper_english_normalize
+from whisper_filler_distill.eval.normalizer import (
+    load_scorer_config,
+    whisper_english_normalize,
+)
 from whisper_filler_distill.eval.scorer import score_transcripts
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -74,3 +77,29 @@ def test_broadcast_word_weight_splits_evenly() -> None:
 
     assert broadcast_word_weight(1, 2.0) == [2.0]
     assert broadcast_word_weight(4, 1.0) == [0.25, 0.25, 0.25, 0.25]
+
+
+def test_speaker_groups_and_error_types() -> None:
+    spec = importlib.util.spec_from_file_location(
+        "breakdown", PROJECT_ROOT / "scripts" / "09_speaker_error_breakdown.py"
+    )
+    breakdown = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(breakdown)
+    config = load_scorer_config()
+
+    cuts = breakdown.terciles({"a": (0, 100), "b": (2, 100), "c": (9, 100)})
+    assert cuts == (0.0, 0.02)
+    assert [breakdown.group_of(f, 100, cuts) for f in (0, 1, 2, 3)] == [
+        "low",
+        "middle",
+        "middle",
+        "high",
+    ]
+    errors = breakdown.error_types(
+        "uh so we um went there er today", "uh so we went there um today uh", config
+    )
+    assert errors == {"kept": 1, "deleted": 1, "other_filler": 1, "inserted": 1}
+    assert breakdown.error_types("um yes", "and uh", config) == {
+        "became_word": 1,
+        "replaced_word": 1,
+    }

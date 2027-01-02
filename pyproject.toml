@@ -27,6 +27,9 @@ train = [
   "peft>=0.13,<1",
   "soundfile>=0.12",
 ]
+demo = [
+  "gradio>=5,<6",
+]
 data = [
   "huggingface_hub>=2.4,<3",
   "yt-dlp>=2025.1.15",

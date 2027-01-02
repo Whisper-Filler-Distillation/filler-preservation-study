@@ -109,25 +109,26 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
 - [ ] Tune and train R4 filler-event weighting on validation only.
   - Candidate beta values: 1, 2, 4.
   - Acceptance: filler insertions reported alongside recall.
-- [ ] Train B1 on human verbatim references.
+- [x] Train B1 on human verbatim references.
 - [ ] Train B3 without the WER filter, hour-matched when possible.
 - [ ] Select the validation-best 4-layer recipe.
   - Acceptance: selection rule written before official Test evaluation.
-- [ ] Train R5 2-layer capacity stress test.
+- [x] Train R5 2-layer capacity stress test.
 
 ## Phase 5 — Evaluation and human study
 
 - [ ] Freeze all thresholds, beta, decoding settings, and selected model.
 - [ ] Unlock and evaluate official VoxMM Test exactly once.
   - Required evidence: test-unlock decision record and immutable run IDs.
-- [ ] Run the AMI lexical-filler check with the custom scorer.
-- [ ] Run greedy vs beam and optional filler-prompt decoding controls.
-- [ ] Produce video-level paired cluster-bootstrap intervals.
-- [ ] Produce per-filler, domain, and speaker filler-rate breakdowns.
+- [x] Run the AMI lexical-filler check with the custom scorer.
+- [x] Run greedy vs beam and optional filler-prompt decoding controls.
+- [x] Produce video-level paired cluster-bootstrap intervals.
+- [x] Produce per-filler, domain, and speaker filler-rate breakdowns.
+  - Evidence: `docs/research/RESULTS.md`, `notebooks/05_speed_breakdown.ipynb`.
 - [ ] Select 20–30 stratified clips for blind human rating.
 - [ ] Complete two-rater faithfulness, readability, and meaning scores.
 - [ ] Report Cohen's kappa; add an LLM judge only after human validation.
-- [ ] Measure parameters, serialized size, peak VRAM, latency, and RTF.
+- [x] Measure parameters, serialized size, peak VRAM, latency, and RTF.
 
 ## Phase 6 — Delivery
 
@@ -135,7 +136,8 @@ Status legend: `[ ]` pending, `[~]` in progress, `[x]` complete, `[!]` blocked.
   - Evidence: `docs/paper/IEEE_PROGRESS_REPORT.pdf` and editable
     `docs/paper/IEEE_PROGRESS_REPORT.html`.
   - Scope: data and measurement readiness only; no model-result claims.
-- [ ] Build the live audio-in teacher-versus-student demo.
+- [x] Build the live audio-in teacher-versus-student demo.
+  - Evidence: `scripts/08_demo.py`; tried with public Whisper models on CPU.
 - [ ] Freeze report-quality result tables and error examples.
 - [ ] Complete the 15–20 page report.
 - [ ] Complete the 15-minute presentation and Q&A notes.

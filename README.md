@@ -21,29 +21,49 @@ result is valid when the frozen evaluation protocol is followed.
 
 ## Current status
 
-**Progress-report readiness:** the repository can support a progress report
-framed as **data and measurement readiness**. Remaining scientific gaps are a
-real Whisper AMI ASR baseline (needs `torch`) and any distillation results.
+- [x] Teacher, students R1-R5 and baselines B1 and B3 trained
+- [x] Official VoxMM Test, AMI check, decoding control, size and speed
+- [x] Speaker and error breakdown, working demo
+- [ ] Blind human ratings by two raters (`notebooks/06_human_rating.ipynb`)
+- [ ] Final report and presentation
 
-- [x] Submitted project proposal
-- [x] Data download scripts and experiment-tracking foundation
-- [x] AMI IHM test split downloaded (4 Parquet shards, about 1.3 GB)
-- [x] Authorized VoxMM v1.0.0 archives under `data/raw/large-dataset/`
-- [x] Five-video local VoxMM WAV pilot (5/5 usable)
-- [x] Full VoxMM Dev usable-audio audit (**247/247**, ~101.6 h)
-- [x] Frozen Dev video-level splits (220/27), references, and schema-v2 scorer
-- [x] Official Whisper-normalizer tests, alignment-based filler matching, and
-      Whisper filler BPE / weight-broadcast audit
-- [x] AMI IHM lexical filler inventory without ASR (~20.1% filler-bearing segments)
-- [x] Scorer-v2 dry-run + tracked rehearsal `20261202T095214Z-B0-a406411e`
-- [x] Foundation validation green; **33** tests passing
-- [x] Drafting aids: `docs/paper/EVIDENCE_SNAPSHOT.md`, outline, failure notes
-- [ ] Real Whisper AMI ASR baseline (`playground_ami_baseline.py --mode whisper`)
-- [ ] Teacher and student training / distillation results
-- [ ] Final evaluation, demo, report, and presentation
+**Main finding.** A 4-layer student keeps almost all of its teacher's filler recall
+(88.7% against 89.3% on the official Test) and loses more on ordinary words. The
+filler-aware filter raised filler precision on validation, but not on the official Test.
+Tables: [docs/research/RESULTS.md](docs/research/RESULTS.md).
 
-See [TODO.md](TODO.md) for the complete phased tracker. Draft from
-[docs/paper/EVIDENCE_SNAPSHOT.md](docs/paper/EVIDENCE_SNAPSHOT.md).
+## Demo
+
+Audio in, teacher and student transcripts side by side, with both WERs, filler F1,
+latency and model size. Needs `ffmpeg`; a GPU is optional.
+
+```bash
+python -m pip install -e ".[train,demo]" "transformers==4.57.6" "peft==0.22.0"
+python scripts/08_demo.py --teacher <teacher folder> --student <student folder> --ui
+```
+
+Open <http://127.0.0.1:7860>. Model folders hold `model.safetensors` and the processor
+files written by scripts 02 and 05. To try the page without trained models, pass
+`openai/whisper-small.en` and `openai/whisper-tiny.en`; these omit most fillers.
+
+## Reproduce the study
+
+VoxMM needs authorized access ([DATA_DOWNLOAD.md](DATA_DOWNLOAD.md)). Commands are in
+[docs/GPU_RUNBOOK.md](docs/GPU_RUNBOOK.md). The Colab notebooks in
+[notebooks/](notebooks/) ran the tracked experiments; their text is in Turkish and their
+outputs are removed.
+
+| Step | Script | Notebook |
+|---|---|---|
+| Splits and segment lists | `01_prepare_splits.py`, `01b_build_segment_manifests.py` | every notebook |
+| Teacher and recall gate | `02_train_teacher_lora.py`, `06_eval.py` | `01_teacher` |
+| Pseudo-labels, filter audit | `03_cache_pseudolabels.py`, `04_filter_audit_h2.py` | `02_students` |
+| R1, R2, count-filter R3, B1 | `05_train_student.py` | `02_students` |
+| B3 | `05_train_student.py` | `03_b3_r4` |
+| Alignment-filter R3, R4, R5, AMI, decoding, Test | `05_train_student.py`, `06_eval.py`, `06b_compare_runs.py` | `04_final_runs` |
+| Size, speed, filler types, domains | | `05_speed_breakdown` |
+| Speaker and error breakdown | `09_speaker_error_breakdown.py` | |
+| Blind human rating | | `06_human_rating` |
 
 ## Hard scientific rules
 
@@ -75,8 +95,8 @@ python -m pip install -e . --no-deps
 ```
 
 If Python 3.11 is unavailable, install it before creating the environment.
-Training dependencies will be added only when the corresponding model code is
-implemented.
+For training, evaluation and the demo, also install the `train` and `demo` extras
+(see Demo).
 
 Validate the local setup:
 
@@ -110,7 +130,7 @@ under `data/raw/large-dataset/`. Inventory, hashes, and Test-lock notes are in
 [docs/data/VOXMM_INVENTORY.md](docs/data/VOXMM_INVENTORY.md). Annotation rules
 are in [docs/data/LABELING_SCHEME.md](docs/data/LABELING_SCHEME.md).
 
-Dev usable-audio audit is complete (247/247). Official Test remains locked.
+Dev usable-audio audit is complete (247/247).
 Re-run local audits with `scripts/00_audit_local_voxmm_wavs.py`. If you need
 the older combined-archive prepare path:
 
@@ -125,38 +145,6 @@ python scripts/00_prepare_voxmm.py \
 
 Full instructions and licensing notes are in
 [DATA_DOWNLOAD.md](DATA_DOWNLOAD.md).
-
-## Immediate AMI baseline plan
-
-Measurement readiness for a progress report is in place. Already completed:
-
-- AMI IHM lexical filler inventory (no ASR):
-  `data/processed/ami/ihm_test_filler_inventory.json`
-- Metric schema + playground dry-run:
-  `scripts/playground_ami_baseline.py`
-- Tracked scorer-v2 rehearsal run: `20261202T095214Z-B0-a406411e`
-  (alignment matching; **not** a model result)
-- The earlier scorer-v1 rehearsal `20261129T180714Z-B0-17f86534` is retained
-  for provenance but superseded for drafting.
-- Report evidence index:
-  `docs/research/REPORT_EVIDENCE.generated.md`
-
-What remains for the scientific AMI ASR baseline is installing `torch` and
-running:
-
-```bash
-python scripts/playground_ami_baseline.py --mode dry_run
-python scripts/playground_ami_baseline.py --mode whisper --limit 2
-python scripts/experiment.py start \
-  --run-family B0 \
-  --config configs/experiments/B0.yaml \
-  --command "python scripts/playground_ami_baseline.py --mode whisper --limit 2"
-python scripts/experiment.py finish \
-  --run-id <RUN_ID> \
-  --metrics artifacts/playground/ami_baseline/metrics.whisper.tracking.json
-```
-
-See [docs/PLAYGROUND_AMI_BASELINE.md](docs/PLAYGROUND_AMI_BASELINE.md).
 
 ## Experiment workflow
 
@@ -213,6 +201,7 @@ schema and workflow.
 ├── agent-skills/              # Canonical portable agent skills
 ├── configs/experiments/       # Frozen run-family configurations
 ├── docs/                      # Setup, tracking, literature, and logs
+├── notebooks/                 # Colab notebooks of the tracked runs, outputs removed
 ├── experiments/               # Small tracked run records and ledger
 ├── scripts/                   # Data, experiment, and validation CLIs
 ├── src/whisper_filler_distill/# Reusable Python package
@@ -220,7 +209,7 @@ schema and workflow.
 └── artifacts/                 # Ignored logs, MLflow data, and checkpoints
 ```
 
-## Planned experiment matrix
+## Experiment matrix
 
 - **B0:** LoRA-adapted teacher
 - **B1:** 4-layer student trained on human verbatim references
