@@ -74,7 +74,7 @@ restarts from step 0.
 ## 7. AMI check and decoding control
 
 ```bash
-pip install pyarrow
+pip install pyarrow soundfile
 python scripts/00_download_ami.py --download
 python scripts/01c_build_ami_manifest.py
 python scripts/06_eval.py --model <model> --output-dir <out> \

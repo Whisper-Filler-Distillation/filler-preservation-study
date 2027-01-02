@@ -129,10 +129,10 @@ def test_ami_manifest_keeps_each_clip(tmp_path):
 
     import numpy as np
     import pytest
-    import soundfile as sf
 
     from whisper_filler_distill.data.manifest import load_segment_audio, read_jsonl
 
+    sf = pytest.importorskip("soundfile")
     pa = pytest.importorskip("pyarrow")
     pq = pytest.importorskip("pyarrow.parquet")
     script = Path(__file__).parents[1] / "scripts" / "01c_build_ami_manifest.py"

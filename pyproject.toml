@@ -33,6 +33,7 @@ demo = [
 data = [
   "huggingface_hub>=2.4,<3",
   "yt-dlp>=2025.1.15",
+  "pyarrow>=15",
 ]
 
 [project.scripts]
