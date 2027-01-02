@@ -13,6 +13,7 @@ Needs both team members:
 
 - [ ] Each rates the same 24 clips without seeing the other's scores
       (`notebooks/06_human_rating.ipynb`), then run its last section for kappa.
+      Rules: `docs/rating_rubric.md`.
 - [ ] Confirm D007-D009 in writing (issue #4); then set them to accepted.
 - [ ] Confirm that the Test scores printed on 2026-12-31 influenced no later choice.
 - [ ] Record the presentation video with the live demo (`presentation.mp4`).
